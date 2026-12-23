@@ -1,0 +1,151 @@
+// Designed for Arch Linux
+// Modified from: https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "padding": {
+            "top": 2
+        },
+        "source": "macos",
+        "color": {
+            "1": "red",
+            "2": "blue"
+        }
+    },
+    "display": {
+        "color": {
+            "separator": "magenta"
+        },
+        "separator": "  ",
+        "constants": [
+            "─────────────────────────────────────────────────",
+            "═════════════════════════════════════════════════"
+        ]
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "{$2}",
+            "outputColor": "separator"
+        },
+        {
+            "type": "title",
+            "key": " User     ",
+            "keyColor": "yellow",
+            "format": "{#blue}{user-name}{#}@{#red}{host-name}"
+        },
+        {
+            "type": "host",
+            "key": " Machine  ",
+            "keyColor": "yellow",
+            "format": "{family}"
+        },
+        {
+            "type": "os",
+            "key": " OS       ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "kernel",
+            "key": " Kernel   ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "uptime",
+            "key": " Uptime   ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "command",
+            "key": " Root Age ",
+            "keyColor": "yellow",
+            "shell": "/bin/dash",
+            "text": "set -- $(stat -f '%B %SB' -t %Y-%m-%d /var/db/.AppleSetupDone 2>/dev/null); if [ \"${1:-0}\" -gt 0 ]; then echo \"$2 ($(( ($(date +%s) - $1) / 86400 )) days)\"; else echo Unknown; fi"
+        },
+        {
+            "type": "custom",
+            "format": "{$1}",
+            "outputColor": "separator"
+        },
+        {
+            "type": "shell",
+            "key": " Shell    ",
+            "keyColor": "green"
+        },
+        {
+            "type": "terminal",
+            "key": " Terminal ",
+            "keyColor": "green"
+        },
+        {
+            "type": "command",
+            "key": " GCC      ",
+            "keyColor": "green",
+            "shell": "/bin/dash",
+            "text": "c=$(command -v gcc); if [ \"$c\" = /usr/bin/gcc ]; then c=; for r in /var/db/xcode_select_link /Applications/Xcode.app/Contents/Developer /Library/Developer/CommandLineTools; do for b in \"$r/usr/bin/clang\" \"$r/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\"; do [ -x \"$b\" ] && c=$b && break 2; done; done; fi; v=; [ -n \"$c\" ] && v=$(\"$c\" --version 2>/dev/null); case $v in *\"clang version \"*) n=${v#*clang version }; v=\"${v%% version *} ${n%%[!0-9.]*}\";; ?*) v=$(\"$c\" -dumpfullversion 2>/dev/null);; esac; echo \"${v:-Not Installed}\""
+        },
+        {
+            "type": "command",
+            "key": " Python   ",
+            "keyColor": "green",
+            "shell": "/bin/dash",
+            "text": "c=$(command -v python3); if [ \"$c\" = /usr/bin/python3 ]; then c=; for r in /var/db/xcode_select_link /Applications/Xcode.app/Contents/Developer /Library/Developer/CommandLineTools; do [ -x \"$r/usr/bin/python3\" ] && c=$r/usr/bin/python3 && break; done; fi; v=; [ -n \"$c\" ] && v=$(\"$c\" --version 2>&1); v=${v#Python }; echo \"${v:-Not Installed}\""
+        },
+        {
+            "type": "command",
+            "key": " Julia    ",
+            "keyColor": "green",
+            "shell": "/bin/dash",
+            "text": "c=$(command -v julia); v=; j=$HOME/.julia/juliaup/juliaup.json; case $c in */.juliaup/bin/julia) [ -z \"$JULIAUP_CHANNEL\" ] && [ -r \"$j\" ] && v=$(awk -F'\"' '$2==\"Default\"{d=$4} d!=\"\" && $2==d && /[{]/{f=1} f && $2==\"Version\"{sub(/[+].*/,\"\",$4); print $4; exit}' \"$j\");; esac; if [ -z \"$v\" ] && [ -n \"$c\" ]; then v=$(julia --version 2>/dev/null); v=${v#julia version }; fi; echo \"${v:-Not Installed}\""
+        },
+        {
+            "type": "command",
+            "key": " Wolfram  ",
+            "keyColor": "green",
+            "shell": "/bin/dash",
+            "text": "v=; for a in /Applications/Wolfram.app /Applications/Mathematica.app \"/Applications/Wolfram Engine.app\" \"$HOME/Applications/Wolfram.app\" \"$HOME/Applications/Mathematica.app\"; do [ -d \"$a\" ] || continue; v=$(plutil -extract CFBundleShortVersionString raw \"$a/Contents/Info.plist\" 2>/dev/null) || v=; case $v in [0-9]*) ;; *) v=$(\"$a/Contents/MacOS/wolfram\" -version </dev/null 2>/dev/null);; esac; [ -n \"$v\" ] && break; done; [ -n \"$v\" ] || for k in wolfram math; do command -v \"$k\" >/dev/null 2>&1 && v=$(\"$k\" -version </dev/null 2>/dev/null) && [ -n \"$v\" ] && break; done; v=${v%%[!0-9.]*}; IFS=.; set -- $v; v=$1${2:+.$2}${3:+.$3}; echo \"${v:-Not Installed}\""
+        },
+        {
+            "type": "custom",
+            "format": "{$1}",
+            "outputColor": "separator"
+        },
+        {
+            "type": "cpu",
+            "key": " CPU      ",
+            "keyColor": "cyan",
+            "format": "{1}"
+        },
+        {
+            "type": "gpu",
+            "key": " GPU      ",
+            "keyColor": "cyan",
+            "format": "{1} {2}"
+        },
+        {
+            "type": "memory",
+            "key": " RAM      ",
+            "keyColor": "cyan"
+        },
+        {
+            "type": "disk",
+            "key": " Disk     ",
+            "keyColor": "cyan"
+        },
+        {
+            "type": "battery",
+            "key": " Battery  ",
+            "keyColor": "cyan"
+        },
+        {
+            "type": "custom",
+            "format": "{$2}",
+            "outputColor": "separator"
+        },
+        "break",
+        {
+            "type": "colors",
+            "paddingLeft": 15
+        }
+    ]
+}

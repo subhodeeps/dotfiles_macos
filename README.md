@@ -1,0 +1,81 @@
+# Dotfiles
+
+A collection of configuration files for the terminal environment on Apple Silicon Macs (MacBook Pro M5 and MacBook Air M1).
+
+![Terminal Environment](screenshot/screenshot.png)
+
+## Components
+
+* **Terminal:** [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon)
+* **Font:** [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com/)
+* **Shell:** [Zsh](https://www.zsh.org/) (Plugins managed via [Oh My Zsh](https://ohmyz.sh/))
+* **Prompt:** [Starship](https://starship.rs/)
+* **System Info:** [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
+* **System Monitor:** [mactop](https://github.com/metaspartan/mactop) (Dracula theme)
+* **Editor:** [Micro](https://micro-editor.github.io/)
+* **Command Line:** [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
+* **Packages:** [Homebrew](https://brew.sh/) (`Brewfile`)
+
+## Repository Layout
+
+```
+dotfiles_macos/
+├── Brewfile                    # Packages, fonts and apps
+├── install.sh                  # Links the configs into place
+├── kitty/                      # ~/.config/kitty
+│   ├── kitty.conf
+│   ├── current-theme.conf
+│   ├── kitty.app.icns          # App icon
+│   └── icon/                   # Icon source and variants
+├── zsh/                        # ~/.zshrc and ~/.zprofile
+├── starship/                   # ~/.config/starship.toml
+├── fastfetch/                  # ~/.config/fastfetch
+├── mactop/                     # ~/.mactop/config.json
+├── wallpaper/                  # Desktop wallpaper
+└── screenshot/
+```
+
+## Install
+
+Install [Homebrew](https://brew.sh/) first, then:
+
+```bash
+git clone <this-repo> ~/dotfiles_macos
+cd ~/dotfiles_macos
+brew bundle
+./install.sh
+```
+
+`install.sh` installs Oh My Zsh and its plugins if they are missing, then links each config. Existing files are kept as `<name>.bak.<timestamp>`.
+
+## Management
+
+The configs are symlinks into this repository, so edits take effect directly and show up in git.
+
+```bash
+# Review what changed (check for tokens or passwords before pushing)
+git status
+git diff
+
+# Commit and push
+git add .
+git commit -m "Update configurations"
+git push
+```
+
+### Per-Machine Settings
+
+These files are optional and ignored by git:
+
+* `kitty/local.conf`: Kitty settings for one Mac, such as `font_size 13.0`
+* `zsh/local.zsh`: extra variables, aliases and paths
+
+### Kitty Icon
+
+Kitty applies `kitty/kitty.app.icns` when it starts. Quit it with <kbd>Cmd</kbd>+<kbd>Q</kbd> and reopen it once. If the old icon still shows, restart the app showing it:
+
+```bash
+rm /var/folders/*/*/*/com.apple.dock.iconcache; killall Dock   # Dock
+killall Finder                                                 # Applications folder
+killall "Siri AI"                                              # Search (macOS 27)
+```
