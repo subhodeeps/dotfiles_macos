@@ -24,11 +24,33 @@ mdtex paper.tex             # a LaTeX document, or a file of formulas
 mdtex notes.md              # a Markdown file
 pbpaste | mdtex             # Markdown from the clipboard
 mdtex --claude              # the last reply of Claude Code in this folder
+mdtex --claude 2            # the reply before it
 ```
 
 With `--wait`, `mdtex` waits for a key before it exits.
 
 In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply of Claude Code over the current window. The shortcut is defined in `kitty/kitty.conf`. Claude Code often writes math as plain text, so ask it for LaTeX.
+
+## Other formats and viewers
+
+A file that ends in `.rst`, `.adoc` or `.txt` keeps its layout, and only the math is replaced. `--plain` does the same for any other text, and text with color codes is recognized without it:
+
+```bash
+mdtex notes.rst                   # :math:`...` and .. math::
+mdtex notes.adoc                  # stem:[...], latexmath:[...] and [stem] blocks
+claude -p 'Derive E = mc^2' | mdtex
+some-command | mdtex --plain
+```
+
+Another program can lay out the Markdown:
+
+```bash
+mdtex --with glow notes.md
+mdtex --with mdcat notes.md
+mdtex --with 'pandoc -t plain' notes.md
+```
+
+With `--with`, `mdtex` replaces each formula by a placeholder of the same width, runs the viewer, and draws the formula where the placeholder ends up. Tables stay aligned. A pipe such as `glow -s dark notes.md | mdtex` also works for simple formulas, but glow removes some backslashes and breaks long formulas over lines. The program mdcat replaces math by Unicode characters, so it needs `--with`.
 
 ## Requirements
 
@@ -41,11 +63,12 @@ In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply of C
 
 ## Supported input
 
-* Math in `$...$`, `$$...$$`, `\(...\)` and `\[...\]`, with the packages `amsmath`, `amssymb` and `bm`. A `\tag` is printed after the equation.
-* Headings, bold, italic, links, lists, tables and code blocks
+* Math in `$...$`, `$$...$$`, `\(...\)` and `\[...\]`, and environments such as `align` without delimiters, with the packages `amsmath`, `amssymb` and `bm`. A `\tag` is printed after the equation. The forms of GitHub, `` $`...`$ `` and a code block with the language `math`, are typeset too.
+* Greek letters and symbols typed directly, as in `$α ≤ β$`
+* Headings, bold, italic, links, lists, quotations, tables and code blocks
 * Local pictures on a line of their own, `![](figure.png)`
 
-If LaTeX cannot typeset a formula, `mdtex` prints its source. Prices such as $5 and dollar signs in code are not read as math.
+If LaTeX cannot typeset a formula, `mdtex` prints its source. Prices such as $5 and dollar signs in code (between backticks or in a code block) are not read as math.
 
 ## Size of the math
 
@@ -61,12 +84,13 @@ These values are set at the top of the script. For another terminal font, change
 
 ## Method
 
-LaTeX typesets all formulas in one run, and `dvipng` converts each to a transparent picture. The [graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/) of Kitty then places the picture on the baseline of the text. Main headings use the [text-sizing protocol](https://sw.kovidgoyal.net/kitty/text-sizing-protocol/).
+LaTeX typesets all formulas in one run, and `dvipng` converts each to a transparent picture. The [graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/) of Kitty then places the picture on the baseline of the text. Each picture is tied to a character cell (a Unicode placeholder), so it moves with the text when the window is resized or scrolled, and Ctrl+L clears it. Main headings use the [text-sizing protocol](https://sw.kovidgoyal.net/kitty/text-sizing-protocol/).
 
 LaTeX runs without shell access. A formula with a command that reads or writes files is printed as source.
 
 ## Limitations
 
+* A table wider than the window is wrapped by Kitty, and its formulas can end up beyond the right edge.
 * Formulas do not rescale when the font size changes. Run `mdtex` again.
 * A `.tex` document is compiled with `latex`, which cannot include PDF or PNG figures.
 
@@ -74,4 +98,5 @@ LaTeX runs without shell access. A formula with a command that reads or writes f
 
 * [latexrenderer](https://github.com/ArbitRandomUser/latexrenderer) draws LaTeX in Neovim.
 * A [fork of glow](https://mil.ad/blog/2026/latex-in-markdown.html) draws displayed equations with an online renderer.
+* [termtex](https://github.com/buun-ch/termtex) draws math in any text on stdin and ties each picture to the text. `mdtex` follows it in this; no code was copied.
 * [TFormula](https://github.com/mikewang817/TFormula) draws formulas over the output of a command-line agent.
