@@ -1,0 +1,151 @@
+% Sample for bookokrat. Build: latexmk -pdf photon_sphere.tex && latexmk -c photon_sphere.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,pgfplots}
+\usepackage[colorlinks,allcolors=blue!60!black]{hyperref}
+\pgfplotsset{compat=1.18, every axis/.append style={width=0.72\textwidth, height=5.2cm, thick,
+  axis lines=left, tick label style={font=\small}, label style={font=\small}}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Photon sphere and shadow of a Schwarzschild black hole}
+\author{Sample note for \texttt{dotfiles\_macos}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section{Null geodesics}
+
+We set $G=c=1$. The metric outside a black hole of mass $M$ is
+\begin{equation}
+  \dd s^2 = -f\,\dd t^2 + \frac{\dd r^2}{f} + r^2\left(\dd\theta^2+\sin^2\theta\,\dd\phi^2\right),
+  \qquad f(r) = 1-\frac{2M}{r}.
+  \label{eq:metric}
+\end{equation}
+By spherical symmetry each geodesic lies in a plane, which we take to be $\theta=\pi/2$. The Killing
+vectors $\partial_t$ and $\partial_\phi$ give the conserved energy and angular momentum
+\begin{equation}
+  E = f\,\dot t, \qquad L = r^2\dot\phi,
+  \label{eq:conserved}
+\end{equation}
+where a dot is the derivative with respect to an affine parameter $\lambda$. Inserting them into the null
+condition $g_{ab}\dot x^a\dot x^b=0$, we find the radial equation
+\begin{equation}
+  \dot r^2 + V(r) = E^2, \qquad V(r) = \frac{L^2}{r^2}\left(1-\frac{2M}{r}\right).
+  \label{eq:radial}
+\end{equation}
+The path of a photon depends on $E$ and $L$ only through the impact parameter $b=L/E$.
+
+\section{The photon sphere}
+
+A circular orbit needs $V=E^2$ and $V'=0$. The derivative of the potential in Eq.~\eqref{eq:radial} is
+\begin{equation}
+  V'(r) = -\frac{2L^2}{r^4}\left(r-3M\right),
+  \label{eq:dV}
+\end{equation}
+so the only circular photon orbit has $r=3M$. There $V=L^2/(27M^2)$, and the condition $V=E^2$ fixes the
+critical impact parameter
+\begin{equation}
+  b_c = 3\sqrt3\,M \approx 5.196\,M.
+  \label{eq:bc}
+\end{equation}
+Photons that arrive from infinity with $b<b_c$ fall into the black hole, and those with $b>b_c$ return to
+infinity (Fig.~\ref{fig:potential}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={$r/M$}, ylabel={$M^2V/L^2$}, xmin=2, xmax=12.3, ymin=0, ymax=0.045,
+  ytick={0,0.01,0.02,0.03,0.04}, scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+  \addplot[blue!70!black, very thick, domain=2:12, samples=160] {(1-2/x)/x^2};
+  \addplot[densely dashed, gray] coordinates {(3,0) (3,0.037037)};
+  \addplot[red!75!black, domain=2:12, samples=2] {1/27};
+  \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(3,0.037037)};
+  \node[font=\small, anchor=south] at (axis cs:8.5,0.0372) {$b=b_c$};
+  \node[font=\small, anchor=west] at (axis cs:3.1,0.004) {$r=3M$};
+\end{axis}
+\end{tikzpicture}
+\caption{The potential of Eq.~\eqref{eq:radial}. Its maximum is the photon sphere, and the horizontal line is
+the energy $E^2=L^2/b_c^2$ of the critical photon.}
+\label{fig:potential}
+\end{figure}
+
+The orbit is unstable, because $V''(3M)=-2L^2/(81M^4)$ is negative. For a small displacement $\delta$ from
+$r=3M$, the derivative of Eq.~\eqref{eq:radial} gives $\ddot\delta=-\tfrac12V''(3M)\,\delta$. In terms of
+the time $t$, with $\dot t=E/f=3E$ on the orbit, the displacement grows as $e^{\gamma t}$ with
+\begin{equation}
+  \gamma = \frac{1}{3\sqrt3\,M} = \Omega, \qquad \Omega = \frac{\dot\phi}{\dot t}.
+  \label{eq:lyapunov}
+\end{equation}
+The growth rate and the orbital frequency are equal: the displacement grows by a factor $e^{2\pi}\approx535$
+in one orbit.
+
+\section{Deflection and ringdown}
+
+For $b\gg M$ the deflection angle is Einstein's $\hat\alpha=4M/b$. Close to $b_c$ the photon stays near
+$r=3M$ for a time that grows logarithmically, and Darwin's limit~\cite{darwin} is
+\begin{equation}
+  \hat\alpha \simeq -\ln\!\left(\frac{b}{b_c}-1\right) + \ln\!\left[216\left(7-4\sqrt3\right)\right] - \pi,
+  \qquad b\to b_c^+.
+  \label{eq:strong}
+\end{equation}
+The last two terms add up to $-0.4002$. At $b=1.001\,b_c$, Eq.~\eqref{eq:strong} gives $6.508$, and the
+numerical integral of the orbit gives $6.511$. The photon is then deflected by more than a full circle.
+
+The two rates in Eq.~\eqref{eq:lyapunov} also determine the quasinormal frequencies for large
+$\ell$~\cite{cardoso},
+\begin{equation}
+  \omega_{\ell n} \simeq \frac{1}{3\sqrt3\,M}\left[\ell+\tfrac12 - i\left(n+\tfrac12\right)\right].
+  \label{eq:qnm}
+\end{equation}
+For $\ell=2$ and $n=0$ this is $M\omega=0.481-0.096\,i$. The exact value for a massless scalar field is
+$0.484-0.097\,i$, so the error is below 1\% already at $\ell=2$.
+
+\section{The shadow}
+
+A static observer at radius $r_o$ measures the angle $\psi$ between a photon and the direction to the black
+hole. From the components of the photon momentum in the frame of the observer,
+$\sin\psi=b\sqrt{f(r_o)}/r_o$. The edge of the shadow consists of the photons with $b=b_c$, so its angular
+radius satisfies Synge's formula~\cite{synge}
+\begin{equation}
+  \sin^2\psi_s = \frac{27M^2}{r_o^2}\left(1-\frac{2M}{r_o}\right).
+  \label{eq:shadow}
+\end{equation}
+For $r_o>3M$ the solution is the acute angle, and for $2M<r_o<3M$ it is the obtuse one
+(Fig.~\ref{fig:shadow}). At $r_o=3M$ the shadow covers half of the sky, and at $r_o=6M$ its angular radius
+is exactly $45^\circ$. Far away, $\psi_s\approx3\sqrt3\,M/r_o$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xlabel={$r_o/M$}, ylabel={$\psi_s$}, xmin=2, xmax=16.4, ymin=0, ymax=190,
+  ytick={0,45,90,135,180}, yticklabel={$\pgfmathprintnumber{\tick}^\circ$}]
+  \addplot[blue!70!black, very thick, domain=0:1, samples=120]
+    ({2+x^2}, {180-asin(min(1, sqrt(27*(1-2/(2+x^2)))/(2+x^2)))});
+  \addplot[blue!70!black, very thick, domain=3:16, samples=160] {asin(min(1, sqrt(27*(1-2/x))/x))};
+  \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(3,90) (6,45)};
+  \node[font=\small, anchor=west] at (axis cs:3.2,95) {$r_o=3M$};
+  \node[font=\small, anchor=south west] at (axis cs:6,46) {$r_o=6M$};
+\end{axis}
+\end{tikzpicture}
+\caption{Angular radius of the shadow for a static observer, Eq.~\eqref{eq:shadow}. It is $180^\circ$ at the
+horizon, where the whole sky is dark.}
+\label{fig:shadow}
+\end{figure}
+
+For M87*, with $M=6.5\times10^9\,M_\odot$ at a distance of $16.8$ Mpc, the angular diameter $6\sqrt3\,M/r_o$
+is $39.7\,\mu$as. The Event Horizon Telescope measured a ring of diameter
+$42\pm3\,\mu$as~\cite{eht}. The ring is the emission around the shadow, so the two numbers need not agree
+exactly.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{darwin} C. Darwin, Proc. R. Soc. A \textbf{249}, 180 (1959).
+\bibitem{cardoso} V. Cardoso, A. S. Miranda, E. Berti, H. Witek, and V. T. Zanchin, Phys. Rev. D \textbf{79}, 064016 (2009).
+\bibitem{synge} J. L. Synge, Mon. Not. R. Astron. Soc. \textbf{131}, 463 (1966).
+\bibitem{eht} Event Horizon Telescope Collaboration, Astrophys. J. Lett. \textbf{875}, L1 (2019).
+\end{thebibliography}
+
+\end{document}

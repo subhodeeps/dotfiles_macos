@@ -10,6 +10,7 @@ The [note](logistic.md) explains the map and the figure. In Kitty or Ghostty, `p
 | `bifurcation_metal.jl` | the same on all CPU cores and on the GPU, with timings |
 | `plot.py` | draws `bifurcation.png` |
 | `logistic.md` | the note |
+| `photon_sphere.pdf`, `.tex` | a separate two-page note on the photon sphere of a black hole, a sample for `bookokrat` |
 
 The functions in `bifurcation.jl` are from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
 
