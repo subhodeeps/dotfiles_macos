@@ -4,7 +4,7 @@
 
 One Kitty tab has three splits: the source in [micro](https://micro-editor.github.io/), the build below it, and the PDF in [bookokrat](https://github.com/bugzmanov/bookokrat) on the right. Saving the source rebuilds the PDF, and SyncTeX connects a line of the source with its place on the page.
 
-The example is a two-page note on the photon sphere of a black hole, `photon_sphere.tex`, in REVTeX.
+The example is a seven-page note on the photon sphere and the ringdown of a black hole, `ringdown.tex`, in REVTeX.
 
 ## Start
 
@@ -17,9 +17,9 @@ The example is a two-page note on the photon sphere of a black hole, `photon_sph
 
 2. The last line of the build names the PDF. Press Shift+Cmd+O and type the letter or number on that name: bookokrat opens in a split on the right. Press Space W there, so that it reloads the PDF when it changes.
 
-   If you type `bookokrat photon_sphere.pdf` in a split of your own instead, the padding of Kitty stays around the page as a translucent frame.
+   If you type `bookokrat ringdown.pdf` in a split of your own instead, the padding of Kitty stays around the page as a translucent frame.
 
-3. Press Cmd+1 to go back to the first split and start `micro photon_sphere.tex`. Then press Cmd+E for a split below it, and start the build there.
+3. Press Cmd+1 to go back to the first split and start `micro ringdown.tex`. Then press Cmd+E for a split below it, and start the build there.
 
    ```bash
    ./build.sh --watch
@@ -54,11 +54,7 @@ It runs `latexmk` and keeps the auxiliary files in `build/`.
 
 ## Figures
 
-`photon_sphere.py` draws the figures in `figures/`, in the style [amore](https://github.com/subhodeeps/amore.mplstyle):
-
-```bash
-uv run --with git+https://github.com/subhodeeps/amore.mplstyle photon_sphere.py
-```
+The PDF files in `figures/` are in the style [amore](https://github.com/subhodeeps/amore.mplstyle).
 
 ## End
 

@@ -5,9 +5,6 @@ __pycache__/
 bookokrat/*.bak
 .vscode/
 .idea/
-demo/Manifest.toml
-demo/bifurcation_metal.*
-!demo/bifurcation_metal.jl
 
 # LaTeX
 demo/build/
