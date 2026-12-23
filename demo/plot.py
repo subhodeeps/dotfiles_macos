@@ -1,5 +1,7 @@
 # Draws bifurcation.png from bifurcation.csv, in the Kitty theme's colours.
-# Needs numpy, matplotlib and LaTeX. Usage: python plot.py
+# Needs numpy, matplotlib and LaTeX.
+# Usage: python plot.py [bifurcation_metal.csv]    (the picture gets the name of the data)
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -11,7 +13,8 @@ from matplotlib.colors import LinearSegmentedColormap
 here = Path(__file__).parent
 bg, fg, line = "#282a2e", "#e4e4e4", "#bfbfbf"
 
-counts = np.genfromtxt(here / "bifurcation.csv", delimiter=",").T  # empty cell = never visited
+data = here / (sys.argv[1] if len(sys.argv) > 1 else "bifurcation.csv")
+counts = np.genfromtxt(data, delimiter=",").T  # empty cell = never visited
 density = np.ma.masked_invalid(np.log10(counts / 1000))
 
 plt.rcParams.update({
@@ -30,4 +33,4 @@ ax.imshow(density, origin="lower", aspect="auto", extent=(2.8, 4, 0, 1),
 ax.set_xlabel(r"$\alpha$")
 ax.set_ylabel(r"$x_n$")
 ax.set_title(r"$x_n=\alpha\,x_{n-1}(1-x_{n-1})$")
-fig.savefig(here / "bifurcation.png", bbox_inches="tight", pad_inches=0.1)
+fig.savefig(data.with_suffix(".png"), bbox_inches="tight", pad_inches=0.1)

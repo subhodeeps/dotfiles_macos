@@ -4,3 +4,6 @@ zsh/local.zsh
 __pycache__/
 .vscode/
 .idea/
+demo/Manifest.toml
+demo/bifurcation_metal.*
+!demo/bifurcation_metal.jl
