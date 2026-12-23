@@ -2,9 +2,9 @@
 
 Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1.
 
-![Kitty with fastfetch, lsd, bat, a Julia program on the CPU and the GPU, and mactop](screenshot/screenshot.png)
+![Kitty with fastfetch, lsd, a plot, bat, a Julia program on the CPU and the GPU, and mactop](screenshot/screenshot.png)
 
-![A plot, formulas and a Markdown note in Kitty](screenshot/latex.png)
+![Claude Code, a Markdown note and the zsh prompt with typeset formulas](screenshot/latex.png)
 
 ## Components
 
@@ -14,7 +14,7 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 * Prompt: [Starship](https://starship.rs/)
 * System information: [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
 * System monitor: [mactop](https://github.com/metaspartan/mactop) (Dracula theme)
-* Math and images: [mdtex](mdtex/README.md), `kitten icat`
+* Math and images: [purrtex](https://github.com/subhodeeps/purrtex), `kitten icat`
 * Editor: [Micro](https://micro-editor.github.io/)
 * Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
 * Packages: [Homebrew](https://brew.sh/) (`Brewfile`)
@@ -34,9 +34,9 @@ dotfiles_macos/
 ├── starship/                   # ~/.config/starship.toml
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
-├── mdtex/                      # LaTeX and Markdown viewer
 ├── demo/                       # Logistic map: CPU and GPU code, data, figure, note
 ├── wallpaper/                  # Desktop wallpaper
+├── utils/                      # screenshot.py takes the pictures of this page
 └── screenshot/
 ```
 
@@ -76,16 +76,15 @@ These files are optional and ignored by git:
 
 ## LaTeX in the terminal
 
-[`mdtex`](mdtex/README.md) shows LaTeX and Markdown with typeset math. It needs [TeX Live](https://www.tug.org/mactex/).
+[`purrtex`](https://github.com/subhodeeps/purrtex) draws LaTeX in Kitty: in the replies of Claude Code, in Markdown files and at the prompt. It does not need LaTeX. `install.sh` builds it with Rust.
 
 ```
-$E = mc^2$                 typed at the prompt
-mdtex demo/logistic.md     a Markdown file
+claude                      draws the formulas in the conversation
+$E = mc^2$                  typed at the prompt
+purrtex demo/logistic.md    a Markdown file
 ```
 
-It also draws the math in reStructuredText, AsciiDoc and plain text, and in the output of [glow](https://github.com/charmbracelet/glow) and [mdcat](https://github.com/BIRSAx2/mdcat).
-
-In Claude Code, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply with its math typeset.
+In `zsh/.zshrc`, `claude` is an alias for `purrtex claude`; `command claude` starts Claude Code without it. <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply of a Claude Code session that was started without `purrtex`.
 
 ## Demo
 
@@ -107,6 +106,8 @@ pdftocairo -png -singlefile -r 150 -f 3 paper.pdf - | kitten icat     # page 3
 
 ## Kitty icon
 
+<p align="center"><img src="kitty/icon/strip.png" width="480" alt="The Kitty icon in use and its three variants"></p>
+
 Kitty applies `kitty/kitty.app.icns` when it starts. Quit it with <kbd>Cmd</kbd>+<kbd>Q</kbd> and reopen it once. If the old icon still shows, restart the app showing it:
 
 ```bash
@@ -120,10 +121,8 @@ killall "Siri AI"                                              # Search (macOS 2
 * The colors of Kitty are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
 * The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
 * The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
-* The projects that `mdtex` learned from are listed in its [README](mdtex/README.md#related-projects).
+* The projects that `purrtex` learned from are listed in its [README](https://github.com/subhodeeps/purrtex#related-projects).
 
 The programs, plugins and fonts named above belong to their authors and keep their own licenses. This repository contains only their configuration. The icon is not the official icon of Kitty.
 
 The author used Generative AI in setting up and organizing this repository. The configurations are written for two particular Macs and come without any warranty, so read `install.sh` before you run it.
-
-<p align="center"><img src="kitty/icon/strip.png" width="480" alt="The Kitty icon in use and its three variants"></p>

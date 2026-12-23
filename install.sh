@@ -31,8 +31,10 @@ link starship/starship.toml "$HOME/.config/starship.toml"
 # Fastfetch (Mac version kept)
 link fastfetch "$HOME/.config/fastfetch"
 
-# mdtex
-link mdtex/mdtex "$HOME/.local/bin/mdtex"
+# purrtex, from its own repository
+PURRTEX="$HOME/Documents/purrtex"
+[ -d "$PURRTEX" ] || git clone https://github.com/subhodeeps/purrtex "$PURRTEX"
+cargo install --quiet --path "$PURRTEX" --root "$HOME/.local"
 
 # mactop
 link mactop/config.json "$HOME/.mactop/config.json"

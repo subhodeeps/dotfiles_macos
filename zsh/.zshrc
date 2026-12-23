@@ -100,8 +100,9 @@ _cache_init fzf      fzf --zsh   # replaces the slower Oh My Zsh fzf plugin
 fuck() { unfunction fuck; eval "$(thefuck --alias)"; fuck "$@"; }
 [ -f "$HOME/.julia/juliaup/completions/zsh.zsh" ] && source "$HOME/.julia/juliaup/completions/zsh.zsh"
 
-# --- LaTeX at the prompt: type $E = mc^2$ and press Enter ---
-source "$HOME/dotfiles_macos/mdtex/mdtex.zsh"
+# --- LaTeX: in Claude Code, and at the prompt (type $E = mc^2$ and press Enter) ---
+(( $+commands[purrtex] )) && alias claude='purrtex claude'
+[[ -r ~/Documents/purrtex/purrtex.zsh ]] && source ~/Documents/purrtex/purrtex.zsh
 
 # --- Per-machine overrides (git-ignored) ---
 [ -f "$HOME/dotfiles_macos/zsh/local.zsh" ] && source "$HOME/dotfiles_macos/zsh/local.zsh"

@@ -2,7 +2,7 @@
 
 ![Bifurcation diagram](bifurcation.png)
 
-The [note](logistic.md) explains the map and the figure. In Kitty, `mdtex demo/logistic.md` shows it with typeset math.
+The [note](logistic.md) explains the map and the figure. In Kitty, `purrtex demo/logistic.md` shows it with typeset math.
 
 | File | Content |
 |---|---|

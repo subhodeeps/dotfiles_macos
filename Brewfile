@@ -12,6 +12,7 @@ brew "bat"        # cat, less and man pages
 brew "fastfetch"  # greeting
 brew "micro"      # editor
 brew "mactop"     # system monitor
+brew "rust"       # builds purrtex
 
 # Terminal and font
 cask "font-jetbrains-mono-nerd-font"
