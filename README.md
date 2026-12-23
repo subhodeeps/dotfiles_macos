@@ -1,29 +1,29 @@
 # Dotfiles
 
-A collection of configuration files for the terminal environment on Apple Silicon Macs (MacBook Pro M5 and MacBook Air M1).
+Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1.
 
-![Terminal Environment](screenshot/screenshot.png)
+![Kitty with fastfetch, lsd, bat and mactop](screenshot/screenshot.png)
 
-![LaTeX and images in Kitty](screenshot/latex.png)
+![A plot, formulas and a Markdown note in Kitty](screenshot/latex.png)
 
 ## Components
 
-* **Terminal:** [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon)
-* **Font:** [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com/)
-* **Shell:** [Zsh](https://www.zsh.org/) (Plugins managed via [Oh My Zsh](https://ohmyz.sh/))
-* **Prompt:** [Starship](https://starship.rs/)
-* **System Info:** [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
-* **System Monitor:** [mactop](https://github.com/metaspartan/mactop) (Dracula theme)
-* **Maths and Images:** [mdtex](mdtex/README.md), `kitten icat`
-* **Editor:** [Micro](https://micro-editor.github.io/)
-* **Command Line:** [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
-* **Packages:** [Homebrew](https://brew.sh/) (`Brewfile`)
+* Terminal: [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon)
+* Font: [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com/)
+* Shell: [Zsh](https://www.zsh.org/) (plugins from [Oh My Zsh](https://ohmyz.sh/))
+* Prompt: [Starship](https://starship.rs/)
+* System information: [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
+* System monitor: [mactop](https://github.com/metaspartan/mactop) (Dracula theme)
+* Math and images: [mdtex](mdtex/README.md), `kitten icat`
+* Editor: [Micro](https://micro-editor.github.io/)
+* Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
+* Packages: [Homebrew](https://brew.sh/) (`Brewfile`)
 
-## Repository Layout
+## Repository layout
 
 ```
 dotfiles_macos/
-├── Brewfile                    # Packages, fonts and apps
+├── Brewfile                    # Packages, font and apps
 ├── install.sh                  # Links the configs into place
 ├── kitty/                      # ~/.config/kitty
 │   ├── kitty.conf
@@ -42,20 +42,19 @@ dotfiles_macos/
 
 ## Install
 
-Install [Homebrew](https://brew.sh/) first, then:
+Install [Homebrew](https://brew.sh/) and clone this repository to `~/dotfiles_macos`. Then run
 
 ```bash
-git clone <this-repo> ~/dotfiles_macos
 cd ~/dotfiles_macos
 brew bundle
 ./install.sh
 ```
 
-`install.sh` installs Oh My Zsh and its plugins if they are missing, then links each config. Existing files are kept as `<name>.bak.<timestamp>`.
+`install.sh` installs Oh My Zsh and its plugins if they are missing, then links each config. An existing file is renamed to `<name>.bak.<timestamp>`.
 
 ## Management
 
-The configs are symlinks into this repository, so edits take effect directly and show up in git.
+The configs are symlinks into this repository, so git tracks every edit.
 
 ```bash
 # Review what changed (check for tokens or passwords before pushing)
@@ -68,27 +67,27 @@ git commit -m "Update configurations"
 git push
 ```
 
-### Per-Machine Settings
+### Settings for one machine
 
 These files are optional and ignored by git:
 
 * `kitty/local.conf`: Kitty settings for one Mac, such as `font_size 13.0`
 * `zsh/local.zsh`: extra variables, aliases and paths
 
-## LaTeX in the Terminal
+## LaTeX in the terminal
 
-[`mdtex`](mdtex/README.md) shows LaTeX and Markdown with typeset maths. It needs [TeX Live](https://www.tug.org/mactex/).
+[`mdtex`](mdtex/README.md) shows LaTeX and Markdown with typeset math. It needs [TeX Live](https://www.tug.org/mactex/).
 
-```bash
-mdtex -e 'E = mc^2'
-mdtex demo/logistic.md
+```
+$E = mc^2$                 typed at the prompt
+mdtex demo/logistic.md     a Markdown file
 ```
 
-In Claude Code, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply with its maths typeset.
+In Claude Code, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply with its math typeset.
 
 ## Demo
 
-`demo/` holds the bifurcation diagram of the logistic map. The calculation comes from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
+`demo/` computes the bifurcation diagram of the logistic map with code from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia). The [note](demo/logistic.md) explains the map.
 
 ```bash
 julia demo/bifurcation.jl     # writes bifurcation.csv
@@ -96,7 +95,7 @@ python demo/plot.py           # draws bifurcation.png from it
 kitten icat demo/bifurcation.png
 ```
 
-## Kitty Icon
+## Kitty icon
 
 Kitty applies `kitty/kitty.app.icns` when it starts. Quit it with <kbd>Cmd</kbd>+<kbd>Q</kbd> and reopen it once. If the old icon still shows, restart the app showing it:
 
