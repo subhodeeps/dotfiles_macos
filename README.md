@@ -4,7 +4,7 @@
 
 Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1. Kitty and Ghostty have the same font, colors and window settings. The shell is zsh with the Starship prompt, and `purrtex` draws LaTeX in both terminals.
 
-![Kitty with fastfetch, lsd, a plot, bat, a Julia program on the CPU and the GPU, and mactop](screenshot/screenshot.png)
+![Kitty with fastfetch, lsd, a plot of quasinormal modes, bat, Julia and mactop](screenshot/leaver.png)
 
 ![Typeset formulas in three Kitty windows and one Ghostty window (top right)](screenshot/latex.png)
 
@@ -109,12 +109,14 @@ A terminal pastes only text, so Claude Code normally needs <kbd>Ctrl</kbd>+<kbd>
 
 ## Demo
 
-[`demo/`](demo/README.md) has two notes to try the setup with: a Markdown [note](demo/logistic.md) on the logistic map, and a seven-page LaTeX note on the photon sphere and the ringdown of a black hole, with its figures, references and build script. The code for the bifurcation diagram, on the CPU and on the GPU, is in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
+[`demo/`](demo/README.md) has two notes to try the setup with: a Markdown [note](demo/logistic.md) on the logistic map, and an eight-page LaTeX note on the photon sphere and the ringdown of a black hole, with its figures, references and build script. The code for the bifurcation diagram, on the CPU and on the GPU, is in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
 
 ```bash
 purrtex demo/logistic.md
 kitten icat demo/bifurcation.png
 ```
+
+![Kitty with the bifurcation diagram, the Julia program that computes it on the CPU and the GPU, and mactop](screenshot/bifurcation.png)
 
 ## PDF and EPUB files
 
