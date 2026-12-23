@@ -11,8 +11,9 @@ path=("$HOME/.local/bin" "$HOME/.juliaup/bin" $path)
 export PATH
 
 # --- Greeting: starts first and draws while the rest of this file loads ---
-# Its widest line needs 85 columns, so a narrow split starts without it.
-[[ -t 1 ]] && (( COLUMNS >= 85 )) && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null)
+# It needs 85 columns, and 25 lines with the prompt below. A smaller window starts without it.
+_greeting_fits() { (( COLUMNS >= 85 && LINES >= 30 )) }
+[[ -t 1 ]] && _greeting_fits && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null)
 
 # --- Oh My Zsh ---
 export ZSH="$HOME/.oh-my-zsh"
@@ -98,6 +99,17 @@ _cache_init zoxide   zoxide init zsh
 # Work out the continuation prompt when it is needed, not at every start (~10 ms).
 _starship_init() { starship init zsh | sed "s/^PROMPT2=\"\(.*\)\"\$/PROMPT2='\1'/" }
 _cache_init starship _starship_init
+# Run Starship once for each prompt, the left and the right side at the same time, and keep the text. zsh builds the
+# prompt again at each step of a resize, and with Starship in it the prompt was missing for 40 ms each time.
+_starship_left=$PROMPT _starship_right=$RPROMPT
+_starship_run() {
+  local right
+  exec {right}< <(print -r -- "${(e)_starship_right}")
+  _prompt_left=${(e)_starship_left}
+  _prompt_right=$(<&$right); exec {right}<&-
+}
+precmd_functions+=(_starship_run)
+PROMPT='$_prompt_left' RPROMPT='$_prompt_right'
 _cache_init fzf      fzf --zsh   # replaces the slower Oh My Zsh fzf plugin
 
 # thefuck is slow (Python) — load it on first use only.
@@ -114,4 +126,45 @@ book() { [[ $TERM_PROGRAM == ghostty ]] && ~/.config/ghostty/book ${1:A} || book
 [ -f "$HOME/dotfiles_macos/zsh/local.zsh" ] && source "$HOME/dotfiles_macos/zsh/local.zsh"
 
 # --- Let the greeting finish before the first prompt ---
-[[ -n $_greeting ]] && { read -ru $_greeting; exec {_greeting}<&-; unset _greeting }
+# If the window becomes too small for it, clear it, because the terminal would wrap the logo and the text.
+# Draw it again when it fits. Only until the first command, so that no output of a command is lost.
+if [[ -t 1 ]]; then
+  if [[ -n $_greeting ]]; then
+    read -ru $_greeting; exec {_greeting}<&-; _greeting=1
+  elif _greeting_fits; then   # the first window of Ghostty starts small and has its size only now
+    fastfetch </dev/null 2>/dev/null; _greeting=1
+  else
+    _greeting=0
+  fi
+  # The screen and the history, before the prompt: in Kitty 3J clears both.
+  _greeting_clear() { zle && zle -I; print -n '\e[H\e[J\e[3J' }
+  # Draw when the size has not changed for 0.15 s, so once after a drag.
+  _greeting_wait() {
+    _greeting_size=$COLUMNS.$LINES
+    exec {_greeting_timer}< <(sleep 0.15); zle -F $_greeting_timer _greeting_draw
+  }
+  _greeting_draw() {
+    zle -F $1; exec {_greeting_timer}<&-; unset _greeting_timer
+    (( ! _greeting )) && _greeting_fits || return 0
+    [[ $_greeting_size == $COLUMNS.$LINES ]] || { _greeting_wait; return 0 }
+    _greeting=1; _greeting_clear
+    print -n '\e]133;C\a'   # output starts: otherwise Ghostty takes it for the prompt and erases it at the next resize
+    fastfetch </dev/null 2>/dev/null
+    zle -R
+  }
+  TRAPWINCH() {
+    if _greeting_fits; then
+      (( _greeting || ${+_greeting_timer} )) || _greeting_wait
+    elif (( _greeting )); then
+      _greeting=0; _greeting_clear; zle && zle -R
+    fi
+    return 0
+  }
+  _greeting_end() {
+    unfunction TRAPWINCH; preexec_functions=(${preexec_functions:#_greeting_end})
+    (( ${+_greeting_timer} )) && { zle -F $_greeting_timer; exec {_greeting_timer}<&-; unset _greeting_timer }
+    return 0
+  }
+  preexec_functions+=(_greeting_end)
+  TRAPWINCH
+fi
