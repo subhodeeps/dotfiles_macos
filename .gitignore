@@ -1,3 +1,6 @@
 kitty/local.conf
 .DS_Store
 zsh/local.zsh
+__pycache__/
+.vscode/
+.idea/
