@@ -54,7 +54,7 @@ It runs `latexmk` and keeps the auxiliary files in `build/`.
 
 ## Figures
 
-The PDF files in `figures/` are in the style [amore](https://github.com/subhodeeps/amore.mplstyle).
+The PDF files in `plots/` are in the style [amore](https://github.com/subhodeeps/amore.mplstyle). `\graphicspath` in the preamble names this folder.
 
 ## End
 

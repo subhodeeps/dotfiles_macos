@@ -17,7 +17,7 @@
 \newcommand{\dd}{\mathrm{d}}
 \allowdisplaybreaks
 
-\graphicspath{{figures/}}  % in the style amore
+\graphicspath{{plots/}}  % in the style amore
 
 \begin{document}
 
@@ -27,40 +27,44 @@
 \affiliation{Department of Physics, Indian Institute of Technology Gandhinagar, Palaj, Gandhinagar 382055, Gujarat, India}
 
 \begin{abstract}
-The circular photon orbit of the Schwarzschild metric at $r=3M$ fixes the critical impact parameter $b_c=3\sqrt3\,M$, the
-angular radius of the shadow, and the quasinormal frequencies for large angular number $\ell$. We compute the exact
-frequencies with Leaver's continued fraction, check them by direct integration, and use them to find the error of the
-large-$\ell$ formula. We then draw the three figures of Leaver's paper with new values: the overtones, which reach the
-imaginary axis at the algebraically special frequency, and the modes of a Kerr black hole.
+We study how the circular photon orbit of the Schwarzschild metric at $r=3M$ determines both the shadow of the black hole
+and, for large angular number $\ell$, its quasinormal frequencies. We first derive the orbit, its instability, and the
+critical impact parameter $b_c=3\sqrt3\,M$, from which the angular radius of the shadow follows. We then compute the
+quasinormal frequencies with Leaver's continued fraction, check them by direct integration of the wave equation, and use them
+to find the error of the large-$\ell$ formula. Finally, we repeat the three figures of Leaver's paper with new values. They
+show the overtones of the Schwarzschild black hole, which reach the imaginary axis at the algebraically special frequency, and
+the modes of a Kerr black hole.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-A photon can circle a Schwarzschild black hole on an unstable orbit. This orbit fixes what a distant observer sees, a dark
-disk of definite angular radius, and also what a gravitational-wave detector records after a merger, a sum of damped
-oscillations. The link between the two is the short-wavelength limit, in which a wave follows the null geodesics. We derive
-the orbit, and then ask how well it predicts the frequencies of the oscillations when the wavelength is not short.
+A Schwarzschild black hole has an unstable circular photon orbit at $r=3M$. Photons that come close to this orbit either fall
+into the black hole or escape to infinity, and the orbit determines the angular radius of the shadow, the dark disk
+that a distant observer sees. The same orbit is also related to the gravitational waves emitted after a merger, which at
+intermediate times are a sum of damped oscillations known as quasinormal modes. Since a wave of short wavelength follows
+the null geodesics, we can obtain the frequencies of these modes from the orbital frequency and the instability of the photon
+orbit. In this note we derive the orbit and then examine how accurate the resulting frequencies are when the wavelength is not
+short.
 
-Sections~\ref{sec:geodesics} and~\ref{sec:sphere} derive the photon orbit and its instability, and Sec.~\ref{sec:shadow} the
-deflection of light and the shadow. Section~\ref{sec:qnm} defines the quasinormal modes and compares four ways to compute
-them. Section~\ref{sec:overtones} is about the overtones and the algebraically special frequency, and
-Sec.~\ref{sec:rotation} about rotating black holes. Section~\ref{sec:limits} states what the modes leave out and where
-double precision fails.
+We begin with the null geodesics in Sec.~\ref{sec:geodesics}. We use them in Sec.~\ref{sec:sphere} to derive the photon orbit
+and its instability, and in Sec.~\ref{sec:shadow} to discuss the deflection of light and the shadow. In Sec.~\ref{sec:qnm} we
+introduce the quasinormal modes and compare four ways to compute them. We then turn to the overtones and the algebraically
+special frequency in Sec.~\ref{sec:overtones}, and to rotating black holes in Sec.~\ref{sec:rotation}. Finally, in
+Sec.~\ref{sec:limits}, we discuss the part of the signal that the modes do not describe and the loss of accuracy in double
+precision.
 
-\subsection{Notation and conventions}
-
-We set $G=c=1$ and use the signature $(-,+,+,+)$. The mass of the black hole is $M$ and its angular momentum is $aM$. A dot is
-the derivative with respect to an affine parameter, and a prime the derivative with respect to $r$. The time dependence of a
-wave is
+\emph{Notation and conventions:} We set $G=c=1$ and use the signature $(-,+,+,+)$. The black hole has mass $M$ and angular
+momentum $aM$. A dot denotes the derivative with respect to an affine parameter, a prime the derivative with respect to $r$, and
+a bar the complex conjugate. We take the time dependence of a wave to be
 \begin{equation}
   e^{-i\omega t}, \qquad \operatorname{Im}\omega<0,
   \label{eq:time}
 \end{equation}
-so that a damped wave has a negative imaginary part of $\omega$. A bar is the complex conjugate. The spin of the field is $s$,
-its angular numbers are $\ell$ and $m$, and the overtone number $n$ starts at zero, while Leaver counts from one. We give
-frequencies as $M\omega$. The figures that repeat Leaver's use $2M\omega$, because his unit of length is $2M$.
+so that the imaginary part of $\omega$ is negative for a wave that decays in time. The field has spin $s$ and angular numbers
+$\ell$ and $m$, and we count the overtones from $n=0$, whereas Leaver counts them from one. We give the frequencies as
+$M\omega$, except where we compare them with those of Leaver. There we use $2M\omega$, since his unit of length is $2M$.
 
 \section{Null geodesics}
 \label{sec:geodesics}
@@ -73,23 +77,23 @@ The metric outside a black hole of mass $M$ is
   \end{split}
   \label{eq:metric}
 \end{equation}
-By spherical symmetry each geodesic lies in a plane, which we take to be $\theta=\pi/2$. The Killing
-vectors $\partial_t$ and $\partial_\phi$ give the conserved energy and angular momentum
+Since the metric is spherically symmetric, each geodesic lies in a plane, which we can choose to be $\theta=\pi/2$. The Killing
+vectors $\partial_t$ and $\partial_\phi$ then give us two constants of motion, namely the energy and the angular momentum
 \begin{equation}
   E = f\,\dot t, \qquad L = r^2\dot\phi,
   \label{eq:conserved}
 \end{equation}
-where the affine parameter is $\lambda$. Inserting them into the null condition
+where the affine parameter is $\lambda$. For a photon we also have the null condition
 \begin{equation}
   g_{ab}\,\dot x^a\dot x^b = 0,
   \label{eq:null}
 \end{equation}
-we find the radial equation
+and on inserting the two constants into it we find the radial equation
 \begin{equation}
   \dot r^2 + V(r) = E^2, \qquad V(r) = \frac{L^2}{r^2}\left(1-\frac{2M}{r}\right).
   \label{eq:radial}
 \end{equation}
-The path of a photon depends on $E$ and $L$ only through the impact parameter
+The radial motion is that of a particle in the potential $V(r)$. Since we are free to rescale the affine parameter, the path of the photon depends on $E$ and $L$ only through the impact parameter
 \begin{equation}
   b = \frac{L}{E}.
   \label{eq:impact}
@@ -98,127 +102,130 @@ The path of a photon depends on $E$ and $L$ only through the impact parameter
 \section{The photon sphere}
 \label{sec:sphere}
 
-A circular orbit needs
+On a circular orbit both $\dot r$ and $\ddot r$ vanish, and from Eq.~\eqref{eq:radial} we get the two conditions
 \begin{equation}
   V = E^2, \qquad V' = 0.
   \label{eq:circular}
 \end{equation}
-The derivative of the potential in Eq.~\eqref{eq:radial} is
+The derivative of the potential is
 \begin{equation}
   V'(r) = -\frac{2L^2}{r^4}\left(r-3M\right),
   \label{eq:dV}
 \end{equation}
-so the only circular photon orbit has $r=3M$. There the potential is
+so that the only circular photon orbit has $r=3M$. There the potential has the value
 \begin{equation}
   V(3M) = \frac{L^2}{27M^2},
   \label{eq:Vmax}
 \end{equation}
-and the first condition~\eqref{eq:circular} fixes the critical impact parameter
+and the first of the conditions~\eqref{eq:circular} gives us the critical impact parameter
 \begin{equation}
   b_c = 3\sqrt3\,M \approx 5.196\,M.
   \label{eq:bc}
 \end{equation}
-Photons that arrive from infinity with $b<b_c$ fall into the black hole, and those with $b>b_c$ return to
-infinity (Figs.~\ref{fig:orbits} and~\ref{fig:potential}).
+A photon that arrives from infinity with $b<b_c$ falls into the black hole, whereas a photon with $b>b_c$ is deflected and
+returns to infinity, as shown in Figs.~\ref{fig:orbits} and~\ref{fig:potential}.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{orbits}
-\caption{Photons that arrive from the right with impact parameters from $M$ to $10M$. Those with $b<b_c$ (dash-dotted)
-fall into the black hole. The critical photon (thick) winds around the photon sphere at $r=3M$ (dashed).}
+\caption{Paths of photons that arrive from the right with impact parameters from $M$ to $10M$. The photons with $b<b_c$
+(dash-dotted) fall into the black hole, and the critical photon (thick) winds around the photon sphere at $r=3M$ (dashed).}
 \label{fig:orbits}
 \end{figure}
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{potential}
-\caption{The potential of Eq.~\eqref{eq:radial}. The horizontal lines are the levels $E^2/L^2=1/b^2$. The photon
-with $b=4.6\,M$ falls in, the one with $b=6.5\,M$ turns at the circle on the curve, and the critical one approaches
+\caption{The potential of Eq.~\eqref{eq:radial}. The horizontal lines are the levels $E^2/L^2=1/b^2$ of three photons. The
+photon with $b=4.6\,M$ falls in, the one with $b=6.5\,M$ turns at the circle on the curve, and the critical one approaches
 the maximum at $r=3M$.}
 \label{fig:potential}
 \end{figure}
 
-The orbit is unstable, because the second derivative of the potential is negative there,
+The orbit is unstable, since the potential has a maximum there, with the second derivative
 \begin{equation}
   V''(3M) = -\frac{2L^2}{81M^4}.
   \label{eq:ddV}
 \end{equation}
-For a small displacement $\delta$ from the orbit, the derivative of Eq.~\eqref{eq:radial} gives
+To see how fast a photon leaves the orbit, we consider a small displacement $\delta$ from $r=3M$. Differentiating
+Eq.~\eqref{eq:radial} and keeping the terms that are linear in $\delta$, we get
 \begin{equation}
   \ddot\delta = -\tfrac12\,V''(3M)\,\delta.
   \label{eq:delta}
 \end{equation}
-On the orbit the time $t$ advances at the rate
+We would like to express the growth of $\delta$ in terms of the time $t$, which advances on the orbit at the rate
 \begin{equation}
   \dot t = \frac{E}{f} = 3E,
   \label{eq:tdot}
 \end{equation}
-so the displacement grows as $e^{\gamma t}$ with
+and we find that the displacement grows as $e^{\gamma t}$ with
 \begin{equation}
   \gamma = \frac{1}{3\sqrt3\,M} = \Omega, \qquad \Omega = \frac{\dot\phi}{\dot t}.
   \label{eq:lyapunov}
 \end{equation}
-The growth rate and the orbital frequency are equal: the displacement grows by a factor $e^{2\pi}\approx535.5$
-in one orbit.
+The growth rate $\gamma$ is equal to the orbital frequency $\Omega$. A small displacement grows by a factor
+$e^{2\pi}\approx535.5$ in the course of one orbit.
 
 \section{Strong deflection and the shadow}
 \label{sec:shadow}
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{shadow}
-\caption{Angular radius of the shadow for a static observer, Eq.~\eqref{eq:shadow}. It is $180^\circ$ at the
-horizon, where the whole sky is dark.}
+\caption{Angular radius of the shadow for a static observer at radius $r_o$, from Eq.~\eqref{eq:shadow}. At the horizon it is
+$180^\circ$, and the whole sky is dark.}
 \label{fig:shadow}
 \end{figure}
 
-For $b\gg M$ the deflection angle is Einstein's
+If the impact parameter is large, $b\gg M$, the deflection angle is given by the formula of Einstein,
 \begin{equation}
   \hat\alpha = \frac{4M}{b}.
   \label{eq:einstein}
 \end{equation}
-Close to $b_c$ the photon stays near
-$r=3M$ for a time that grows logarithmically, and Darwin's limit~\cite{Darwin:1959} for $b\to b_c^+$ is
+On the other hand, if $b$ is close to $b_c$, the photon stays near $r=3M$ for a time that grows logarithmically as $b$
+approaches $b_c$. The deflection angle diverges, and for $b\to b_c^+$ Darwin~\cite{Darwin:1959} found that
 \begin{equation}
   \hat\alpha \simeq -\ln\!\left(\frac{b}{b_c}-1\right) + \ln\!\left[216\left(7-4\sqrt3\right)\right] - \pi.
   \label{eq:strong}
 \end{equation}
-The last two terms add up to $-0.4002$. At $b=1.001\,b_c$, Eq.~\eqref{eq:strong} gives $6.508$, and the
-numerical integral of the orbit gives $6.511$. The photon is then deflected by more than a full circle.
+Here the last two terms add up to $-0.4002$. To test this limit we take $b=1.001\,b_c$, for which Eq.~\eqref{eq:strong} gives
+$6.508$, while the numerical integral of the orbit gives $6.511$. Since both values are larger than $2\pi$, the photon is
+deflected by more than a full circle.
 
-A static observer at radius $r_o$ measures the angle $\psi$ between a photon and the direction to the black
-hole. From the components of the photon momentum in the frame of the observer,
+We now consider a static observer at radius $r_o$ who measures the angle $\psi$ between a photon and the direction to the
+black hole. From the components of the photon momentum in the frame of this observer we find
 \begin{equation}
   \sin\psi = \frac{b\,\sqrt{f(r_o)}}{r_o}.
   \label{eq:angle}
 \end{equation}
-The edge of the shadow consists of the photons with $b=b_c$, so its angular
-radius satisfies Synge's formula~\cite{Synge:1966okc}
+Since the photons at the edge of the shadow have $b=b_c$, the angular radius $\psi_s$ of the shadow satisfies the formula of
+Synge~\cite{Synge:1966okc},
 \begin{equation}
   \sin^2\psi_s = \frac{27M^2}{r_o^2}\left(1-\frac{2M}{r_o}\right).
   \label{eq:shadow}
 \end{equation}
-For $r_o>3M$ the solution is the acute angle, and for $2M<r_o<3M$ it is the obtuse one
-(Fig.~\ref{fig:shadow}). At $r_o=3M$ the shadow covers half of the sky, and at $r_o=6M$ its angular radius
-is exactly $45^\circ$. Far away it is
+We must take the acute angle that solves this equation for $r_o>3M$, and the obtuse one for $2M<r_o<3M$ (see
+Fig.~\ref{fig:shadow}). In particular, the shadow covers half of the sky for an observer at $r_o=3M$, and its angular radius is
+$45^\circ$ at $r_o=6M$. Far away from the black hole we can approximate it by
 \begin{equation}
   \psi_s \approx \frac{3\sqrt3\,M}{r_o}.
   \label{eq:far}
 \end{equation}
 
-For M87*, with $M=6.5\times10^9\,M_\odot$ at a distance of $16.8$ Mpc, the angular diameter
+As an example we consider M87*, which has a mass of $M=6.5\times10^9\,M_\odot$ and lies at a distance of $16.8$ Mpc. The angular
+diameter
 \begin{equation}
   2\psi_s = \frac{6\sqrt3\,M}{r_o}
   \label{eq:diameter}
 \end{equation}
-is $39.7\,\mu$as. The Event Horizon Telescope measured a ring of diameter
-$42\pm3\,\mu$as~\cite{EventHorizonTelescope:2019dse}. The ring is the emission around the shadow, so the two numbers need not agree
-exactly.
+of its shadow is then $39.7\,\mu$as, whereas the Event Horizon Telescope measured a ring of diameter
+$42\pm3\,\mu$as~\cite{EventHorizonTelescope:2019dse}. We note that the ring is the emission around the shadow, so the two numbers
+need not agree exactly.
 
 \section{Quasinormal modes}
 \label{sec:qnm}
 
-A perturbed black hole rings. A field of spin $s$ on the metric~\eqref{eq:metric}, with $s=0$ for a scalar, $s=1$ for an
-electromagnetic and $s=2$ for a gravitational perturbation, separates into spherical harmonics of angular number
-$\ell\ge s$. Its radial function $\chi$ satisfies the Regge--Wheeler
-equation~\cite{Regge:1957td,Berti:2009kk}
+When a black hole is perturbed, it responds with damped oscillations, which are known as quasinormal modes. To find their
+frequencies we consider a field of spin $s$ on the metric~\eqref{eq:metric}, where $s=0$ for a scalar, $s=1$ for an
+electromagnetic, and $s=2$ for a gravitational perturbation. The field separates into spherical harmonics of angular number
+$\ell\ge s$, and its radial function $\chi$ satisfies the Regge--Wheeler equation~\cite{Regge:1957td,Berti:2009kk}
 \begin{equation}
   \begin{split}
     \frac{\dd^2\chi}{\dd r_*^2} + \left(\omega^2-U\right)\chi &= 0, \qquad \frac{\dd r_*}{\dd r} = \frac1f,\\
@@ -226,63 +233,67 @@ equation~\cite{Regge:1957td,Berti:2009kk}
   \end{split}
   \label{eq:regge-wheeler}
 \end{equation}
-For $s=2$ this is the equation of the odd-parity perturbations of the metric. No wave leaves the horizon, and after the
-source has stopped none arrives from infinity, so
+In the case $s=2$ this equation describes the metric perturbations of odd parity. We now have to impose the boundary
+conditions. No wave can leave the horizon, and no wave arrives from infinity after the source has stopped. The solution must
+be ingoing at the horizon and outgoing at infinity,
 \begin{equation}
   \chi \sim e^{-i\omega r_*}\ \ (r_*\to-\infty), \qquad \chi \sim e^{+i\omega r_*}\ \ (r_*\to+\infty).
   \label{eq:boundary}
 \end{equation}
-Both conditions hold only for a discrete set of complex frequencies $\omega_{\ell n}$, the quasinormal frequencies. The
-energy lost through both ends damps the oscillation: $\operatorname{Re}\omega$ is its angular frequency and
-$-\operatorname{Im}\omega>0$ its damping rate. The overtone number $n=0,1,\dots$ orders the modes by their damping.
+Both conditions can be satisfied only for a discrete set of complex frequencies $\omega_{\ell n}$, the quasinormal
+frequencies. They are complex because the field loses energy through both ends, so that the oscillation decays with time. The
+angular frequency of the oscillation is $\operatorname{Re}\omega$ and its damping rate is $-\operatorname{Im}\omega>0$, and the
+overtone number $n=0,1,\dots$ orders the modes by their damping.
 
-The product $M\omega_{\ell n}$ is a pure number, so the ringdown measures the mass. The least damped gravitational mode,
-$\ell=2$ and $n=0$, has
+Since the product $M\omega_{\ell n}$ does not depend on the mass, we can determine the mass of a black hole from a measured
+frequency. For the least damped gravitational mode, which has $\ell=2$ and $n=0$, we find
 \begin{equation}
   M\omega_{20} = 0.3737-0.0890\,i.
   \label{eq:fundamental}
 \end{equation}
-A black hole of $10\,M_\odot$ then rings at $1.207$~kHz with a decay
-time of $0.554$~ms. Both the period and the decay time are proportional to $M$. The quality factor
+For a black hole of $10\,M_\odot$ this value corresponds to a frequency of $1.207$~kHz and a decay time of $0.554$~ms, and both
+the period and the decay time are proportional to $M$. A measure of the damping that does not depend on $M$ is the quality
+factor
 \begin{equation}
   Q = \frac{\operatorname{Re}\omega}{2\,|\operatorname{Im}\omega|}
   \label{eq:quality}
 \end{equation}
-is $2.1$: the wave completes only two thirds of a cycle in one
-decay time.
+which is $2.1$ for this mode, so that the wave completes about two thirds of a cycle in one decay time.
 
-The complex conjugate of Eq.~\eqref{eq:regge-wheeler} shows that $-\bar\omega$ is a frequency whenever $\omega$ is one.
-The spectrum is therefore symmetric about the imaginary axis.
+If we take the complex conjugate of Eq.~\eqref{eq:regge-wheeler}, we see that $-\bar\omega$ is a frequency whenever $\omega$ is
+one. The spectrum is therefore symmetric about the imaginary axis.
 
 \subsection{The large-\texorpdfstring{$\ell$}{l} formula}
 
-For $\ell\gg1$ the wavelength is short and the wave follows the photon orbit. The orbital frequency and the growth
-rate in Eq.~\eqref{eq:lyapunov} then determine the frequencies~\cite{Cardoso:2008bp},
+For $\ell\gg1$ the wavelength is short and the wave follows the photon orbit. We can then write the frequencies in terms of the
+orbital frequency and the growth rate of Eq.~\eqref{eq:lyapunov} as~\cite{Cardoso:2008bp}
 \begin{equation}
   \omega_{\ell n} \simeq \Omega\left(\ell+\tfrac12\right) - i\gamma\left(n+\tfrac12\right)
   = \frac{\ell+\tfrac12-i\left(n+\tfrac12\right)}{3\sqrt3\,M}.
   \label{eq:qnm}
 \end{equation}
-We call this the large-$\ell$ or eikonal formula. It does not contain the spin $s$.
+We shall call this expression the large-$\ell$ or eikonal formula. Note that it does not contain the spin $s$ of the field.
 
-The Wentzel--Kramers--Brillouin (WKB) approximation goes further. It treats Eq.~\eqref{eq:regge-wheeler} as the
-scattering of a wave near the maximum $U_0$ of $U$. Its leading order is~\cite{Schutz:1985km}
+We can improve on this formula with the Wentzel--Kramers--Brillouin (WKB) approximation, which treats
+Eq.~\eqref{eq:regge-wheeler} as the scattering of a wave near the maximum $U_0$ of $U$. At leading order one
+finds~\cite{Schutz:1985km}
 \begin{equation}
   \omega^2 = U_0 - i\left(n+\tfrac12\right)\sqrt{-2\,\frac{\dd^2U}{\dd r_*^2}\bigg|_0},
   \label{eq:wkb}
 \end{equation}
-which becomes Eq.~\eqref{eq:qnm} for large $\ell$. The third order~\cite{Iyer:1986np} contains the derivatives of $U$ at
-the maximum up to the sixth.
+which becomes Eq.~\eqref{eq:qnm} for large $\ell$. In our comparison we use the approximation at third
+order~\cite{Iyer:1986np}, which contains the derivatives of $U$ at the maximum up to the sixth.
 
 \subsection{Leaver's continued fraction}
 
-In units with $2M=1$, and with $\rho=-i\omega$, Leaver~\cite{Leaver:1985ax} writes
+Leaver~\cite{Leaver:1985ax} expands the radial function in a series and turns the boundary conditions into an equation for its
+coefficients. In units with $2M=1$, and with $\rho=-i\omega$, the series is
 \begin{equation}
   \chi = (r-1)^{\rho}\,r^{-2\rho}\,e^{-\rho(r-1)}\sum_{k=0}^{\infty}a_k\left(1-\frac1r\right)^{k}.
   \label{eq:series}
 \end{equation}
-The factors in front of the sum have the behavior~\eqref{eq:boundary} at both ends. Inserting the series into
-Eq.~\eqref{eq:regge-wheeler}, we find the recurrence
+The factors in front of the sum already have the behavior~\eqref{eq:boundary} at both ends. Inserting the series into
+Eq.~\eqref{eq:regge-wheeler}, we find that the coefficients obey the recurrence
 \begin{equation}
   \begin{split}
     \alpha_0 a_1 + \beta_0 a_0 &= 0,\\
@@ -294,21 +305,21 @@ Eq.~\eqref{eq:regge-wheeler}, we find the recurrence
   \end{split}
   \label{eq:recurrence}
 \end{equation}
-The sum converges at infinity only if $a_k$ is the minimal solution of this recurrence, which requires
+However, the sum converges at infinity only if $a_k$ is the minimal solution of this recurrence, which requires
 \begin{equation}
   0 = \beta_0 - \cfrac{\alpha_0\gamma_1}{\beta_1 - \cfrac{\alpha_1\gamma_2}{\beta_2 - \cdots}}.
   \label{eq:fraction}
 \end{equation}
-The roots $\rho$ of this equation are the quasinormal modes. We cut the fraction after a finite number of terms and
-replace the rest by Nollert's expansion for large $k$~\cite{Nollert:1993zz}. For overtone $n$ we use the $n$th
-inversion of the fraction, in which $\beta_n$ stands in front.
+The quasinormal frequencies then follow from the roots $\rho$ of this equation. To compute them, we cut the fraction after a
+finite number of terms and replace the rest by Nollert's expansion for large $k$~\cite{Nollert:1993zz}. When we search for the
+overtone $n$, we use the $n$th inversion of the fraction, in which $\beta_n$ stands in front.
 
 \subsection{Direct integration}
 
-As a check that shares no formula with Leaver's method, we integrate Eq.~\eqref{eq:regge-wheeler} numerically. A power
-series at the horizon and an expansion in $1/r$ at large $r$ give $\chi$ and $\chi'$ with the
-behavior~\eqref{eq:boundary}. From both ends a fourth-order Runge--Kutta method carries them to $r=4M$. The two values of
-$\chi'/\chi$ agree there only if $\omega$ is a quasinormal frequency, and the secant method finds it.
+We also integrate Eq.~\eqref{eq:regge-wheeler} numerically, since this gives us a check that shares no formula with Leaver's
+method. A power series at the horizon and an expansion in $1/r$ at large $r$ provide $\chi$ and $\chi'$ with the
+behavior~\eqref{eq:boundary}. Starting from both ends, we then integrate to $r=4M$ with a fourth-order Runge--Kutta method. The
+two values of $\chi'/\chi$ agree there only if $\omega$ is a quasinormal frequency, and we use the secant method to find it.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{modes}
@@ -319,22 +330,23 @@ line is the damping rate $\gamma/2$ of the large-$\ell$ formula~\eqref{eq:qnm}.}
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{mismatch}
-\caption{Relative difference from the frequency $\omega_{\rm L}$ of Leaver's method for the modes of
-Fig.~\ref{fig:modes}: direct integration, the WKB approximation of third order, and the large-$\ell$
-formula~\eqref{eq:qnm}, labeled eikonal.}
+\caption{Relative difference from the frequency $\omega_{\rm L}$ of Leaver's method for the modes of Fig.~\ref{fig:modes}. The
+three groups are the direct integration, the WKB approximation of third order, and the large-$\ell$ formula~\eqref{eq:qnm},
+which is labeled eikonal.}
 \label{fig:mismatch}
 \end{figure}
 
 \subsection{Comparison}
 
-Figure~\ref{fig:modes} shows the 30 fundamental modes with $\ell\le10$, and Fig.~\ref{fig:mismatch} the differences
-between the methods. Leaver's method and the direct integration agree to about $2\times10^{-12}$ or better. The remainder
-is mainly the error of the integration: for $\ell=10$ it decreases by a factor of about 16 when the step is halved, as it
-must at fourth order.
+We have computed the 30 fundamental modes with $\ell\le10$, which are shown in Fig.~\ref{fig:modes}, with all four methods.
+Taking the values from Leaver's method as our reference, we show the relative differences of the other three in
+Fig.~\ref{fig:mismatch}. The direct integration agrees with Leaver's method to about $2\times10^{-12}$ or better. Most of the
+remaining difference is the error of the integration, since for $\ell=10$ it decreases by a factor of about 16 when we halve
+the step, as it must for a method of fourth order.
 
-The error of the large-$\ell$ formula decreases roughly as $\ell^{-2}$: for $5\le\ell\le10$ a fit gives the exponents $-1.87$,
-$-1.88$ and $-1.92$ for $s=0,1,2$. For $\ell=2$ the formula and the
-exact values are
+The error of the large-$\ell$ formula decreases roughly as $\ell^{-2}$, and a fit for $5\le\ell\le10$ gives the exponents
+$-1.87$, $-1.88$, and $-1.92$ for $s=0,1,2$, respectively. For small $\ell$, however, the error depends strongly on the spin. We
+can see this for $\ell=2$, where the formula and the exact values are
 \begin{equation}
   M\omega_{20} = \begin{cases}
     0.481-0.096\,i & \text{large-$\ell$ formula},\\
@@ -343,8 +355,8 @@ exact values are
   \end{cases}
   \label{eq:values}
 \end{equation}
-The difference is $0.5\%$ for the scalar field but $28\%$ for the gravitational one. The WKB approximation of third order reduces the two differences to
-$0.09\%$ and $0.15\%$.
+The difference is $0.5\%$ for the scalar field, but it is $28\%$ for the gravitational one. If we use the WKB approximation of
+third order instead, the two differences are reduced to $0.09\%$ and $0.15\%$, respectively.
 
 \section{Overtones}
 \label{sec:overtones}
@@ -353,7 +365,7 @@ $0.09\%$ and $0.15\%$.
 \includegraphics[width=\columnwidth]{overtones}
 \caption{The first 60 gravitational frequencies for $\ell=2$ and $\ell=3$ with their mirror modes $-\bar\omega$, after
 Fig.~1 of Leaver~\cite{Leaver:1985ax}. The open symbols on the axis are the algebraically special
-frequencies~\eqref{eq:special}. The dashed lines are the limit~\eqref{eq:asymptotic} of the real part.}
+frequencies~\eqref{eq:special}, and the dashed lines are the limit~\eqref{eq:asymptotic} of the real part.}
 \label{fig:overtones}
 \end{figure}
 
@@ -364,16 +376,19 @@ Leaver~\cite{Leaver:1985ax}. The numbers above the plot are the values of $\ell$
 \label{fig:multipoles}
 \end{figure}
 
-Leaver computed the first 60 gravitational modes for $\ell=2$ and $\ell=3$. Figure~\ref{fig:overtones} repeats his plot
-with new values, and Fig.~\ref{fig:multipoles} shows the first ten modes up to $\ell=12$. The damping rate increases with
-$n$ in steps that approach $1/(4M)$. The real part first decreases, reaches zero, and then grows again. Our values
-agree with his Table~1 within $10^{-6}$ in $2M\omega$ for most of the entries with $n\le11$. Close to the axis and at large
-$n$ they differ, by $0.04$ at $\ell=3$, $n=39$. There we rely on our values: 256-bit arithmetic changes them by less than
-$10^{-12}$, and for $n$ up to 4000 they approach the limit~\eqref{eq:asymptotic}. The last two entries of his table for
-$\ell=3$, numbered 50 and 60, agree within $4\times10^{-4}$ with our 49th and 59th modes, so his count is ahead by one
-there.
+Leaver computed the first 60 gravitational modes for $\ell=2$ and $\ell=3$. We repeat his plot with new values in
+Fig.~\ref{fig:overtones}, and in Fig.~\ref{fig:multipoles} we show the first ten modes for each $\ell$ up to $\ell=12$. As $n$
+increases, the damping rate grows in steps that approach $1/(4M)$, while the real part first decreases to zero and then grows
+again.
 
-\subsection{Why the branches meet on the axis}
+For most of the entries with $n\le11$, our values agree with Table~1 of Leaver within $10^{-6}$ in $2M\omega$. However, the
+values differ close to the axis and at large $n$, for example by $0.04$ at $\ell=3$, $n=39$. We expect that ours are the more
+accurate ones, since they change by less than $10^{-12}$ in 256-bit arithmetic and approach the
+limit~\eqref{eq:asymptotic} when we continue the calculation up to $n=4000$. We also find that the last two entries of his table
+for $\ell=3$, which are numbered 50 and 60, agree within $4\times10^{-4}$ with our 49th and 59th modes, so it appears that his
+count is ahead by one there.
+
+\subsection{The algebraically special frequency}
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{kerr}
@@ -383,20 +398,21 @@ $a=0.9998\,M$, and the dots are at $a/M=0.2,\,0.4,\,0.6,\,0.8,\,0.998$.}
 \label{fig:kerr}
 \end{figure*}
 
-The point where both branches reach the imaginary axis is the algebraically special
-frequency~\cite{Chandrasekhar:1984mgh}
+We see from Fig.~\ref{fig:overtones} that for each $\ell$ the two branches reach the imaginary axis at a common point, which is
+the algebraically special frequency~\cite{Chandrasekhar:1984mgh}
 \begin{equation}
   M\omega_{\rm s} = -\frac{i}{12}\,(\ell-1)\,\ell\,(\ell+1)\,(\ell+2).
   \label{eq:special}
 \end{equation}
-In the units of Fig.~\ref{fig:overtones} it is
+In the units of Fig.~\ref{fig:overtones} its values are
 \begin{equation}
   2M\omega_{\rm s} = -4i,\ -20i,\ -60i \qquad (\ell=2,3,4).
   \label{eq:special-values}
 \end{equation}
-The first two are the overtones $n=8$ and $n=40$. The third is far outside the figure.
+The first two are the overtones $n=8$ and $n=40$, while the third lies far outside the figure.
 
-Its origin is a relation between the two parities. With the constants
+To understand why this frequency is special, we recall that the perturbations of odd and even parity are related to each other.
+With the constants
 \begin{equation}
   \sigma = i\omega_{\rm s}, \qquad \mu = (\ell-1)(\ell+2),
   \label{eq:constants}
@@ -406,18 +422,18 @@ we define the function
   W(r) = \sigma + \frac{6Mf}{r\left(\mu r+6M\right)}.
   \label{eq:superpotential}
 \end{equation}
-The potentials of the odd-parity ($-$) and even-parity ($+$) perturbations are then~\cite{Chandrasekhar:1975zza}
+We can then write the potentials of the odd-parity ($-$) and even-parity ($+$) perturbations as~\cite{Chandrasekhar:1975zza}
 \begin{equation}
   U_\pm = W^2 - \sigma^2 \pm \frac{\dd W}{\dd r_*}.
   \label{eq:susy}
 \end{equation}
-If $\chi_{\rm odd}$ solves the odd-parity equation, then
+Now let $\chi_{\rm odd}$ be a solution of the odd-parity equation. It follows that the function
 \begin{equation}
   \chi_{\rm even} = \frac{\dd\chi_{\rm odd}}{\dd r_*} + W\chi_{\rm odd}
   \label{eq:map}
 \end{equation}
-solves the even-parity one with the same $\omega$ and the same boundary conditions. The two parities therefore have the same quasinormal frequencies, with one possible
-exception. At $\omega^2=-\sigma^2$ the wave equation becomes
+solves the even-parity equation with the same $\omega$ and the same boundary conditions. The two parities therefore have the
+same quasinormal frequencies, with one possible exception at $\omega^2=-\sigma^2$. In this case the wave equation becomes
 \begin{equation}
   \frac{\dd^2\chi}{\dd r_*^2} = \left(W^2\pm\frac{\dd W}{\dd r_*}\right)\chi,
   \label{eq:special-wave}
@@ -427,19 +443,21 @@ and it has the exact solution
   \chi_\pm = \exp\left(\pm\int W\,\dd r_*\right).
   \label{eq:special-mode}
 \end{equation}
-The map between the parities sends $\chi_-$ to zero and fails there. The solution is real, and its time factor
+Since the map between the parities sends $\chi_-$ to zero, we cannot use it at this frequency. The solution is real, and its
+time factor
 \begin{equation}
   e^{-i\omega_{\rm s}t} = e^{-\sigma t}
   \label{eq:decay}
 \end{equation}
-decays without oscillation. A frequency on the axis is its own mirror image, so the two
-branches of Fig.~\ref{fig:overtones} meet at this point.
+decays without oscillation. A frequency on the imaginary axis is also its own mirror image, and the two branches of
+Fig.~\ref{fig:overtones} therefore meet at this point.
 
-The boundary conditions are delicate here, because on the imaginary axis one of the two waves at each end is exponentially
+The boundary conditions need some care here, because on the imaginary axis one of the two waves at each end is exponentially
 small compared with the other. According to Ref.~\cite{MaassenvandenBrink:2000iwh}, $\omega_{\rm s}$ is a quasinormal
-frequency of the even-parity equation, while the odd-parity equation has no mode there. The series~\eqref{eq:series} does
-not converge on the axis, so the open symbols in Fig.~\ref{fig:overtones} are from Eq.~\eqref{eq:special} and not from the
-continued fraction. Leaver's numerical values close to them are $-3.998\,i$ and $-0.0003-20.016\,i$.
+frequency of the even-parity equation, while the odd-parity equation has no mode there. We also cannot obtain $\omega_{\rm s}$
+from the continued fraction, since the series~\eqref{eq:series} does not converge on the axis. The open symbols in
+Fig.~\ref{fig:overtones} are from Eq.~\eqref{eq:special} instead. The numerical values of Leaver that lie close to them
+are $-3.998\,i$ and $-0.0003-20.016\,i$.
 
 \subsection{Highly damped modes}
 
@@ -448,47 +466,48 @@ For $n\to\infty$ the frequencies of the gravitational modes approach~\cite{Nolle
   M\omega_{\ell n} \simeq \frac{\ln3}{8\pi} - \frac{i}{4}\left(n+\tfrac12\right)
   \label{eq:asymptotic}
 \end{equation}
-for every $\ell$, with corrections of order $n^{-1/2}$. The approach is slow: at $n=59$ the real part of $2M\omega$ is
-$0.147$ for $\ell=2$ and $0.165$ for $\ell=3$, and the limit is $\ln3/4\pi=0.0874$.
+for every $\ell$. The corrections are of order $n^{-1/2}$, so that the frequencies in Fig.~\ref{fig:overtones} are still far
+from the limit. At $n=59$ the real part of $2M\omega$ is $0.147$ for $\ell=2$ and $0.165$ for $\ell=3$, whereas the limit is
+$\ln3/4\pi=0.0874$.
 
-Maggiore~\cite{Maggiore:2007nq} plots the branch $\ell=2$ of Fig.~\ref{fig:overtones} and reads it as the
-spectrum of damped oscillators. A damped oscillator with frequency $\omega$ has the proper frequency
+Maggiore~\cite{Maggiore:2007nq} plots the branch $\ell=2$ of Fig.~\ref{fig:overtones} and interprets it as the spectrum of
+damped oscillators. A damped oscillator with frequency $\omega$ has the proper frequency
 \begin{equation}
   \omega_0 = |\omega|,
   \label{eq:proper}
 \end{equation}
-which increases with $n$ at large $n$. The step between neighboring modes tends to
+which increases with $n$ at large $n$, and the step between neighboring modes tends to
 \begin{equation}
   \Delta\omega_0 = \frac{1}{4M}.
   \label{eq:step}
 \end{equation}
-If the black hole absorbs the quantum $\hbar\Delta\omega_0$, its horizon area $A=16\pi M^2$ increases by
+Let us now suppose that the black hole absorbs the quantum $\hbar\Delta\omega_0$. Its horizon area $A=16\pi M^2$ then increases by
 \begin{equation}
   \Delta A = 32\pi M\,\Delta M = 8\pi\hbar,
   \label{eq:area}
 \end{equation}
-which is $8\pi$ in units of the squared
-Planck length. This last step is a semiclassical argument and not a result of the wave equation.
+that is, by $8\pi$ in units of the squared Planck length. We should keep in mind that this last step is a semiclassical
+argument, since the wave equation itself does not contain $\hbar$.
 
 \section{Rotation}
 \label{sec:rotation}
 
-The frequencies of a Schwarzschild black hole do not depend on the azimuthal number $m$. Rotation removes this
-degeneracy. For a Kerr black hole with angular momentum $aM$, the perturbations separate into a radial and an angular
-equation~\cite{Teukolsky:1973ha}, coupled by $\omega$ and a separation constant. Leaver writes each of them as a
-continued fraction, and we solve the two together, following each mode from its Schwarzschild value.
-Figure~\ref{fig:kerr} shows the result for $\ell=2$. The fundamental modes with $m=0,\pm1$ agree with his
-Tables~2 and~3 within $5\times10^{-6}$ in $2M\omega$.
+The frequencies of a Schwarzschild black hole do not depend on the azimuthal number $m$, because the metric is spherically
+symmetric. For a Kerr black hole with angular momentum $aM$ this is no longer true, and the modes with different $m$ split. The
+perturbations still separate into a radial and an angular equation~\cite{Teukolsky:1973ha}, which are coupled by $\omega$ and a
+separation constant. Following Leaver, we write each of the two as a continued fraction and solve them together, and we follow
+each mode from its Schwarzschild value as the rotation increases. The result for $\ell=2$ is shown in Fig.~\ref{fig:kerr}. The
+fundamental modes with $m=0,\pm1$ agree with Tables~2 and~3 of Leaver within $5\times10^{-6}$ in $2M\omega$.
 
-Modes with $m>0$ rotate with the black hole and shift to higher frequencies, and those with $m<0$ to lower ones. As
-$a\to M$, the five modes with $m=2$ and the overtones $n=2,3,4$ with $m=1$ approach the real axis at
+The modes with $m>0$ rotate with the black hole and shift to higher frequencies, whereas those with $m<0$ shift to lower ones.
+As $a\to M$, the five modes with $m=2$ and the overtones $n=2,3,4$ with $m=1$ approach the real axis at
 \begin{equation}
   \omega = m\,\Omega_{\rm H}, \qquad \Omega_{\rm H} = \frac{1}{2M},
   \label{eq:extremal}
 \end{equation}
-where $\Omega_{\rm H}$ is the angular velocity of the extremal horizon. Their damping
-rate tends to zero, so they decay slowly around a rapidly rotating black hole. The mirror symmetry of
-Sec.~\ref{sec:qnm} now connects modes of opposite $m$: the frequencies satisfy
+where $\Omega_{\rm H}$ is the angular velocity of the extremal horizon. Since the damping rate of these modes tends to zero,
+they decay slowly around a rapidly rotating black hole. We also note that the mirror symmetry of Sec.~\ref{sec:qnm} now connects
+modes of opposite $m$, and we have
 \begin{equation}
   \omega_{\ell,-m,n} = -\bar\omega_{\ell m n},
   \label{eq:mirror}
@@ -518,58 +537,59 @@ $a/M$ & $\operatorname{Re}M\omega$ & $-\operatorname{Im}M\omega$ & $Q$ & $\opera
 \end{ruledtabular}
 \end{table}
 
-Table~\ref{tab:kerr} lists the modes with $\ell=m=2$. The quality factor of the fundamental mode does not depend on $M$ and
-increases with $a/M$. A measured frequency and decay time therefore give the spin through $Q$, and then the mass through
-$M\omega$. For $10\,M_\odot$ and $a=0.7\,M$ the frequency is $1.72$~kHz and the decay time $0.610$~ms, compared with
-$1.21$~kHz and $0.554$~ms without rotation.
+We list the modes with $\ell=m=2$ in Table~\ref{tab:kerr}. The quality factor of the fundamental mode does not depend on $M$ and
+increases with $a/M$. If the frequency and the decay time have been measured, we can obtain the spin from $Q$ and then
+the mass from $M\omega$. For example, for $10\,M_\odot$ and $a=0.7\,M$ the frequency is $1.72$~kHz and the decay time is
+$0.610$~ms, compared with $1.21$~kHz and $0.554$~ms without rotation.
 
-A second mode tests the theory, because the two numbers $M$ and $a$ already fix all other frequencies of a Kerr black hole.
-This is the idea of black hole spectroscopy~\cite{Dreyer:2003bv}. The overtone $n=1$ is hard to separate: at $a=0.7\,M$ its
-frequency differs from that of the fundamental mode by only $2\%$, and it decays three times as fast. Modes with other values of $\ell$ or $m$ are better separated in frequency:
-without rotation, the fundamental mode with $\ell=3$ has
+Since $M$ and $a$ already fix all the other frequencies of a Kerr black hole, we can test the theory by measuring a second
+mode, an approach known as black hole spectroscopy~\cite{Dreyer:2003bv}. The overtone $n=1$ is hard to separate from the
+fundamental mode, because at $a=0.7\,M$ the two frequencies differ by only $2\%$ and the overtone decays three times as fast.
+Modes with other values of $\ell$ or $m$ are better separated in frequency. Without rotation, for example, the fundamental mode
+with $\ell=3$ has
 \begin{equation}
   M\omega_{30} = 0.5994-0.0927\,i,
   \label{eq:three}
 \end{equation}
-which is $60\%$ above the one with
-$\ell=2$.
+and its real part is $60\%$ above that of the mode with $\ell=2$.
 
-\section{Limits of the description}
+\section{Limitations}
 \label{sec:limits}
 
-\subsection{What the modes leave out}
+\subsection{Completeness and the late-time tail}
 
-The quasinormal modes are not a complete set. Leaver~\cite{Leaver:1986gd} writes the response to a perturbation as an
-integral over $\omega$ and deforms its contour into the lower half plane. For each $\ell$ the poles of the Green function give
-the sum over the modes,
+The quasinormal modes do not form a complete set, and they do not describe the whole signal. To see what is missing, we
+follow Leaver~\cite{Leaver:1986gd}, who writes the response to a perturbation as an integral over $\omega$ and deforms its
+contour into the lower half plane. For each $\ell$ the poles of the Green function give the sum over the modes,
 \begin{equation}
   \chi(t,r) \simeq \sum_{n} C_{\ell n}\,e^{-i\omega_{\ell n}t}\,\chi_{\ell n}(r),
   \label{eq:sum}
 \end{equation}
-where the coefficients $C_{\ell n}$ depend on the source. Two parts remain. One comes from the arc at large $|\omega|$ and is
-the signal that travels directly from the source to the observer. The other comes from a branch cut along the negative
-imaginary axis, the axis on which the algebraically special frequency lies. The cut exists because $U$ falls off as a power
-of $r$: part of the wave scatters far from the black hole and arrives late. For initial data of finite extent this tail
-decays at a fixed radius as~\cite{Price:1971fb}
+where the coefficients $C_{\ell n}$ depend on the source. In addition, we have the contributions of the arc at large $|\omega|$
+and of a branch cut along the negative imaginary axis, on which the algebraically special frequency also lies. The arc gives
+the signal that travels directly from the source to the observer. The branch cut exists because $U$ falls off as a power of
+$r$, so that a part of the wave is scattered far from the black hole and arrives late. For initial data of finite extent this
+tail decays at a fixed radius as~\cite{Price:1971fb}
 \begin{equation}
   \chi \sim t^{-(2\ell+3)}.
   \label{eq:tail}
-\end{equation} A power law outlives every exponential, so the tail
-dominates after the last mode has faded.
+\end{equation}
+Since the modes decay exponentially, the tail dominates the signal at late times.
 
-The modes themselves grow in space. Because of the sign in Eq.~\eqref{eq:time}, the outgoing wave in Eq.~\eqref{eq:boundary}
-increases exponentially with $r_*$ at fixed $t$. This is no contradiction: a wave seen at a large radius left the
-black hole earlier, when the amplitude was larger. Equation~\eqref{eq:sum} holds only after the signal from the
-source has reached the observer.
+We also note that the modes grow in space. With the sign convention of Eq.~\eqref{eq:time}, the outgoing wave in
+Eq.~\eqref{eq:boundary} increases exponentially with $r_*$ at fixed $t$. We can understand this growth if we recall that a wave
+seen at a large radius left the black hole earlier, when its amplitude was larger. Equation~\eqref{eq:sum}
+holds only after the signal from the source has reached the observer.
 
 \subsection{Numerical precision}
 
-Double precision is sufficient for all figures of this note. It fails when $\ell$ and $n$ are both large, because the terms
-of the continued fraction then cancel. For the mode $\ell=200$, $n=50$ of the Schwarzschild black hole the error of
-$M\omega$ is $6\times10^{-3}$ with 53 bits, $2\times10^{-10}$ with 128 bits, and below $10^{-22}$ with 192 bits.
+Double precision is sufficient for all figures of this note. However, if $\ell$ and $n$ are both large, the terms of the
+continued fraction cancel and we lose accuracy. For the mode $\ell=200$, $n=50$ of the Schwarzschild black hole, for example,
+the error of $M\omega$ is $6\times10^{-3}$ with 53 bits, $2\times10^{-10}$ with 128 bits, and below $10^{-22}$ with 192 bits.
 
-Close to the extremal Kerr limit the fraction converges slowly instead. For $a>0.978\,M$ we therefore use 30\,000 terms and
-not 3000. A further increase to 40\,000 changes no mode at $a=0.9998\,M$ by more than $3\times10^{-6}$ in $2M\omega$.
+Close to the extremal Kerr limit we have the additional difficulty that the fraction converges slowly. We have used
+3000 terms up to $a=0.978\,M$ and 30\,000 terms above it. If we increase the number further to 40\,000, no mode at
+$a=0.9998\,M$ changes by more than $3\times10^{-6}$ in $2M\omega$.
 
 \bibliography{references}  % from INSPIRE: ./build.sh --bib
 
