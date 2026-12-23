@@ -8,3 +8,7 @@ bookokrat/*.bak
 demo/Manifest.toml
 demo/bifurcation_metal.*
 !demo/bifurcation_metal.jl
+
+# LaTeX
+demo/build/
+*.synctex.gz
