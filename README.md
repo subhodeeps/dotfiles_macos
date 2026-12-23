@@ -1,6 +1,8 @@
 # Dotfiles
 
-Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1.
+<img src="kitty/icon/header.png" align="left" width="84" alt="The Kitty icon: a cat winking with a terminal prompt">
+
+Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1. Kitty and Ghostty have the same font, colors and window settings. The shell is zsh with the Starship prompt, and `purrtex` draws LaTeX in both terminals.
 
 ![Kitty with fastfetch, lsd, a plot, bat, a Julia program on the CPU and the GPU, and mactop](screenshot/screenshot.png)
 
