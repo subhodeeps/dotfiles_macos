@@ -16,29 +16,27 @@ export PATH
 # It needs 85 columns, and 25 lines with the prompt below. A smaller window starts without it,
 # and so does the terminal of VS Code.
 _greeting_fits() { [[ $TERM_PROGRAM != vscode ]] && (( COLUMNS >= 85 && LINES >= 30 )) }
-[[ -t 1 ]] && _greeting_fits && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null)
+[[ -t 1 ]] && _greeting_fits && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null; print)   # a line when it is done
+
+# --- The first prompt: Starship works it out while the rest of this file loads ---
+exec {_first_left}< <(STARSHIP_SHELL=zsh starship prompt --terminal-width=$COLUMNS 2>/dev/null)
+exec {_first_right}< <(STARSHIP_SHELL=zsh starship prompt --right --terminal-width=$COLUMNS 2>/dev/null)
 
 # --- Oh My Zsh ---
 export ZSH="$HOME/.oh-my-zsh"
-zstyle ':omz:update' mode reminder
+zstyle ':omz:update' mode disabled   # it asks GitHub before the first prompt (~105 ms); see _omz_news below
 ZSH_DISABLE_COMPFIX=true
 ZSH_AUTOSUGGEST_MANUAL_REBIND=1     # bind widgets once, not before every prompt
 ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
 [[ -d $HOME/.cache/zsh ]] || mkdir -p "$HOME/.cache/zsh"
-# Trust the completion cache (-C) unless a completion folder changed since it was written.
-compinit() {
-  local d fast=-C
-  for d in $fpath; do [[ $d -nt $ZSH_COMPDUMP ]] && fast= && command rm -f "$ZSH_COMPDUMP" && break; done
-  unfunction compinit; autoload -Uz compinit; compinit $fast "$@"
-}
-plugins=(
-  git
-  zsh-autosuggestions
-  zsh-interactive-cd
-  zsh-navigation-tools
-  zsh-syntax-highlighting
-)
+# The completions load after the first prompt (_late). Until then, keep what Oh My Zsh and the tools ask for.
+compinit() { : }
+_late_defs=()
+compdef() { _late_defs+=("${(j: :)${(q)@}}") }
+plugins=(git)   # the others load after the first prompt, see _late
 source $ZSH/oh-my-zsh.sh
+# It tells the terminal the folder before each prompt, which takes 60 ms on macOS. The terminals do that themselves.
+precmd_functions=(${precmd_functions:#omz_termsupport_cwd})
 
 # --- Environment ---
 export EDITOR=micro
@@ -107,13 +105,44 @@ _cache_init starship _starship_init
 _starship_left=$PROMPT _starship_right=$RPROMPT
 _starship_run() {
   local right
-  exec {right}< <(print -r -- "${(e)_starship_right}")
+  if [[ -n $_first_left ]]; then
+    IFS= read -rd '' -u $_first_left _prompt_left; IFS= read -rd '' -u $_first_right _prompt_right
+    exec {_first_left}<&- {_first_right}<&-; unset _first_left _first_right
+    [[ -n $_prompt_left ]] && return
+  fi
+  exec {right}< <(print -rn -- "${(e)_starship_right}")
   _prompt_left=${(e)_starship_left}
-  _prompt_right=$(<&$right); exec {right}<&-
+  IFS= read -rd '' -u $right _prompt_right; exec {right}<&-
 }
 precmd_functions+=(_starship_run)
 PROMPT='$_prompt_left' RPROMPT='$_prompt_right'
-_cache_init fzf      fzf --zsh   # replaces the slower Oh My Zsh fzf plugin
+
+# --- After the first prompt: what is needed only when you type ---
+_late() {
+  zle -F $1; exec {1}<&-
+  local p fast=-C
+  # Trust the completion cache (-C) unless a completion folder changed since it was written.
+  for p in $fpath; do [[ $p -nt $ZSH_COMPDUMP ]] && fast= && command rm -f "$ZSH_COMPDUMP" && break; done
+  unfunction compinit compdef; autoload -Uz compinit; compinit ${=fast} -u -d "$ZSH_COMPDUMP"
+  for p in $_late_defs; do eval "compdef $p"; done; unset _late_defs
+  for p in custom/plugins/zsh-autosuggestions plugins/zsh-interactive-cd plugins/zsh-navigation-tools; do
+    source $ZSH/$p/${p:t}.plugin.zsh
+  done
+  _cache_init fzf fzf --zsh   # after the navigation tools, for Ctrl+R; replaces the slower Oh My Zsh fzf plugin
+  source $ZSH/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh   # has to be the last one
+  _zsh_autosuggest_start
+  unfunction _late
+  _omz_news &>/dev/null </dev/null &!
+}
+if [[ -t 0 ]]; then exec {_late_fd}</dev/null; zle -F $_late_fd _late; unset _late_fd; fi
+# Once a day, look for a new version of Oh My Zsh. The next terminals show a line about it until it is installed.
+_omz_file="$HOME/.cache/zsh/omz-news"
+_omz_news() {
+  local -a checked=($_omz_file(N.mh-24)); (( $#checked )) && return
+  local new=$(GIT_TERMINAL_PROMPT=0 git -C $ZSH ls-remote --quiet origin HEAD)
+  [[ -n $new ]] || return
+  [[ ${new%%[[:space:]]*} == $(git -C $ZSH rev-parse HEAD) ]] && : >| $_omz_file || print 'Oh My Zsh has an update: omz update' >| $_omz_file
+}
 
 # thefuck is slow (Python) — load it on first use only.
 fuck() { unfunction fuck; eval "$(thefuck --alias)"; fuck "$@"; }
@@ -178,3 +207,5 @@ if [[ -t 1 ]]; then
   preexec_functions+=(_greeting_end)
   TRAPWINCH
 fi
+[[ -t 1 && -s $_omz_file && $_omz_file -nt $ZSH/.git/FETCH_HEAD ]] && command cat $_omz_file
+true
