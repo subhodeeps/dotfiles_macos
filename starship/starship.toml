@@ -26,7 +26,6 @@ $python\
 ${custom.wolfram}\
 [](fg:red bg:black)\
 $directory\
-${env_var.PROMPT_PATH}\
 [](fg:black)\
 $line_break\
 $line_break\
@@ -150,15 +149,14 @@ format = '[ $symbol$output ]($style)'
 # ---------------------------
 
 [directory]
-# The path itself is PROMPT_PATH from .zshrc, which shortens it by its length. Starship can only count folders.
+# As in fish, the last folder is written in full and each folder above it with its first letter.
+truncation_length = 1
+truncate_to_repo = false
+fish_style_pwd_dir_length = 1
 read_only = "  "
 read_only_style = "fg:red bg:black"
 style = "bold fg:white bg:black"
-format = "[ 󰉋 ]($style)[$read_only]($read_only_style)"
-
-[env_var.PROMPT_PATH]
-style = "bold fg:white bg:black"
-format = "[ $env_value ]($style)"
+format = "[ 󰉋  $path ]($style)[$read_only]($read_only_style)"
 
 [cmd_duration]
 disabled = false
