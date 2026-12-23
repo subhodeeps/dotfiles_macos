@@ -38,6 +38,7 @@ Kitty asks before Cmd+W, Shift+Cmd+W or Cmd+Q ends a running program. Shift+Cmd+
 | Cmd+K | clear the screen |
 | Cmd++ and Cmd+- | larger and smaller font; Cmd+0 resets it |
 | Ctrl+Cmd+F | full screen |
+| Cmd+M | minimize the window |
 | Ctrl+Cmd+, | read `kitty.conf` again |
 
 ## bookokrat
