@@ -51,7 +51,7 @@ dotfiles_macos/
 ├── btop/                       # ~/.config/btop, with the theme
 ├── bookokrat/                  # ~/.config/bookokrat, with the theme
 ├── micro/                      # ~/.config/micro: from the LaTeX source to the PDF
-├── demo/                       # Logistic map: CPU and GPU code, data, figure, note; a LaTeX note with its build script
+├── demo/                       # A Markdown note and a LaTeX note with its build script, to try the setup with
 ├── wallpaper/                  # Desktop wallpaper
 ├── utils/                      # Scripts for the screenshots and the link previews
 └── screenshot/
@@ -109,11 +109,10 @@ A terminal pastes only text, so Claude Code normally needs <kbd>Ctrl</kbd>+<kbd>
 
 ## Demo
 
-[`demo/`](demo/README.md) computes the bifurcation diagram of the logistic map with code from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia), on the CPU and on the GPU with [Metal.jl](https://metal.juliagpu.org/stable/). The [note](demo/logistic.md) explains the map. The folder also has a two-page LaTeX note on the photon sphere of a black hole, with its figures, references and build script.
+[`demo/`](demo/README.md) has two notes to try the setup with: a Markdown [note](demo/logistic.md) on the logistic map, and a seven-page LaTeX note on the photon sphere and the ringdown of a black hole, with its figures, references and build script. The code for the bifurcation diagram, on the CPU and on the GPU, is in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
 
 ```bash
-julia demo/bifurcation.jl     # writes bifurcation.csv
-python demo/plot.py           # draws bifurcation.png from it
+purrtex demo/logistic.md
 kitten icat demo/bifurcation.png
 ```
 
@@ -122,7 +121,7 @@ kitten icat demo/bifurcation.png
 [bookokrat](https://github.com/bugzmanov/bookokrat) shows PDF and EPUB files in Kitty and Ghostty, with the pages in the colors of the terminal. <kbd>I</kbd> (with <kbd>Shift</kbd>) switches a PDF to its own colors, and <kbd>Q</kbd> quits.
 
 ```bash
-bookokrat demo/photon_sphere.pdf
+bookokrat demo/ringdown.pdf
 ```
 
 In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or letter on each PDF and EPUB file named on the screen, also in a Claude Code conversation. Type it to open the file in a split on the right. A name with spaces is found only between quotes, and a relative path starts at the folder of the program in the window.

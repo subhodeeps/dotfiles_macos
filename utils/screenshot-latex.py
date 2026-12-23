@@ -50,7 +50,7 @@ def picture(desktop, number, area, theme, folder):
     line = [KITTY, '--position', f'{x + GAP}x{y + GAP + TITLE}', '--listen-on', f'unix:{socket}', '-d', DEMO, '--title', 'LaTeX']
     for name, value in options.items():
         line += ['-o', f'{name}={value}']
-    line += ['micro', '-colorscheme', 'simple', '-softwrap', 'true', '-wordwrap', 'true', 'photon_sphere.tex']
+    line += ['micro', '-colorscheme', 'simple', '-softwrap', 'true', '-wordwrap', 'true', 'ringdown.tex']
     window = subprocess.Popen(line, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def control(*command, text=None):
@@ -63,7 +63,7 @@ def picture(desktop, number, area, theme, folder):
         control('launch', '--location=vsplit', '--bias=54', '--spacing=padding=0', '--cwd', DEMO,
                 '--var', 'role=pdf', '/bin/zsh', '-c', 'sleep 90')
         control('focus-window', '--match', 'id:1')
-        control('send-text', '--match', 'id:1', '--stdin', text='\x05goto 82\r')  # Ctrl+E: the command line of micro
+        control('send-text', '--match', 'id:1', '--stdin', text='\x05goto 140\r')  # Ctrl+E: the command line of micro
         control('launch', '--location=hsplit', '--bias=42', '--cwd', DEMO, '--var', 'role=build', '/bin/zsh', '-il')
         time.sleep(1.5)
         control('send-text', '--match', 'var:role=build', '--stdin', text=f' clear; {BUILD}\r')
@@ -76,8 +76,10 @@ def picture(desktop, number, area, theme, folder):
         # The PDF of this build, in place of the empty split
         control('launch', '--type=overlay', '--match', 'var:role=pdf', '--next-to', 'var:role=pdf', '--spacing=padding=0',
                 '--cwd', DEMO, '--env', f'HOME={home}', '--var', 'role=book',
-                '/opt/homebrew/bin/bookokrat', '--zen-mode', f'{DEMO}/photon_sphere.pdf')
-        time.sleep(4)
+                '/opt/homebrew/bin/bookokrat', '--zen-mode', f'{DEMO}/ringdown.pdf')
+        time.sleep(3)
+        control('send-text', '--match', 'var:role=book', '--stdin', text='l')  # the next page, with the figures
+        time.sleep(2)
         for _ in range(8):
             control('focus-window', '--match', 'var:role=book')
             time.sleep(0.6)
