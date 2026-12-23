@@ -94,16 +94,13 @@ _cache_init zoxide   zoxide init zsh
 # Work out the continuation prompt when it is needed, not at every start (~10 ms).
 _starship_init() { starship init zsh | sed "s/^PROMPT2=\"\(.*\)\"\$/PROMPT2='\1'/" }
 _cache_init starship _starship_init
-# The path in the prompt: whole up to 22 characters, else .../ and the last folders that fit. 22 fits half of the screen.
+# The path in the prompt: .../ and the last two folders, or only the last one if both need more than 22 characters, which
+# is what fits in half of the screen. A path that is shorter than that stays whole.
 _prompt_path() {
-  local limit=22 whole="${PWD/#$HOME/~}" short longer rest
-  short=$whole
-  if (( $#whole > limit )); then
-    short=${whole:t} rest=${whole:h}
-    while longer=${rest:t}/$short; (( $#longer + 4 <= limit )); do short=$longer rest=${rest:h}; done
-    short=.../$short
-  fi
-  export PROMPT_PATH=$short
+  local whole="${PWD/#$HOME/~}"
+  export PROMPT_PATH=.../${PWD:h:t}/${PWD:t}
+  (( $#PROMPT_PATH > 22 )) && PROMPT_PATH=.../${PWD:t}
+  (( $#PROMPT_PATH < $#whole )) || PROMPT_PATH=$whole
 }
 chpwd_functions+=(_prompt_path); _prompt_path
 _cache_init fzf      fzf --zsh   # replaces the slower Oh My Zsh fzf plugin
