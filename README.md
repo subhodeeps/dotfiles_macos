@@ -2,7 +2,7 @@
 
 <img src="kitty/icon/header.png" align="left" width="84" alt="The Kitty icon: a cat winking with a terminal prompt">
 
-This repository contains the configuration files for the terminal on my two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1. I use Kitty and Ghostty with the same font, colors and window settings, and zsh with the Starship prompt. Both terminals can also display LaTeX, which is drawn by `purrtex`.
+This repository contains the configuration files for the terminal on my two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1. I use Kitty and Ghostty with the same font, colors and window settings, and zsh with the Starship prompt. The title bar of macOS is hidden in both terminals, and each split has its own title and, when it is active, a border. Both terminals can also display LaTeX, which is drawn by `purrtex`.
 
 ![Kitty with fastfetch, lsd, a plot of quasinormal modes, bat, Julia and mactop](screenshot/leaver.png)
 
@@ -41,6 +41,9 @@ dotfiles_macos/
 │   └── icon/                   # Icon source and variants
 ├── ghostty/                    # ~/.config/ghostty
 │   ├── config.ghostty
+│   ├── frame.glsl              # The border around the active split, and its title
+│   ├── title.zsh               # Sends the title to frame.glsl
+│   ├── title-font.swift        # Makes the letters for it
 │   ├── book                    # The command book: a PDF or EPUB file in a split
 │   ├── to_source.py            # From the PDF to the LaTeX source
 │   ├── SHORTCUTS.md            # Keys in Ghostty
@@ -112,7 +115,7 @@ Since a terminal pastes only text, Claude Code normally needs <kbd>Ctrl</kbd>+<k
 
 ## Demo
 
-The folder [`demo/`](demo/README.md) contains two notes that can be used to try the setup. The first is a Markdown [note](demo/logistic.md) on the logistic map, and the second is an eight-page LaTeX note on the photon sphere and the ringdown of a black hole, which comes with its figures, references and build script. The bifurcation diagram of the logistic map can be computed on the CPU or on the GPU with the code in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
+The folder [`demo/`](demo/README.md) contains two notes that can be used to try the setup, namely a Markdown [note](demo/logistic.md) on the logistic map and an eight-page LaTeX note on the photon sphere and the ringdown of a black hole, with its figures, references and build script. The bifurcation diagram of the logistic map can be computed on the CPU or on the GPU with the code in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
 
 ```bash
 purrtex demo/logistic.md
@@ -123,7 +126,7 @@ kitten icat demo/bifurcation.png
 
 ## PDF and EPUB files
 
-[bookokrat](https://github.com/bugzmanov/bookokrat) shows PDF and EPUB files in Kitty and Ghostty, with the pages in the colors of the terminal. Press <kbd>I</kbd> (with <kbd>Shift</kbd>) to see a PDF in its own colors, and <kbd>Q</kbd> to quit.
+[bookokrat](https://github.com/bugzmanov/bookokrat) shows PDF and EPUB files in Kitty and Ghostty, with the pages in the colors of the terminal. Press <kbd>Shift</kbd>+<kbd>I</kbd> to see a PDF in its own colors, and <kbd>Q</kbd> to quit.
 
 ```bash
 bookokrat demo/ringdown.pdf

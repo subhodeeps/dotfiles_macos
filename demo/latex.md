@@ -60,7 +60,7 @@ The figures are PDF files in `plots/`, drawn in the style [amore](https://github
 
 ## End
 
-Q closes bookokrat, Ctrl+Q closes micro, and Ctrl+C stops the build. In Kitty, Shift+Cmd+D closes a split and Cmd+W the tab with all of them. In Ghostty, Cmd+W closes a split and Option+Cmd+W the tab. The other keys are listed for [Kitty](../kitty/SHORTCUTS.md) and for [Ghostty](../ghostty/SHORTCUTS.md).
+Q closes bookokrat, Ctrl+Q closes micro, and Ctrl+C stops the build. In Kitty, Shift+Cmd+D closes a split and Cmd+W the tab with all of them. In Ghostty, Cmd+W closes a split and Shift+Cmd+W the window. The other keys are listed for [Kitty](../kitty/SHORTCUTS.md) and for [Ghostty](../ghostty/SHORTCUTS.md).
 
 ## Themes
 
