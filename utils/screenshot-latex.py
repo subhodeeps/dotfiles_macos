@@ -26,7 +26,7 @@ DEMO = f'{REPO}/demo'
 WALLPAPER = f'{REPO}/wallpaper/mandelbrot_set_7680x4320.png'
 KITTY = '/Applications/kitty.app/Contents/MacOS/kitty'
 BUILD = './build.sh --clean --bib'
-GAP, TITLE = 24, 33  # points around the window, and the height of a title bar
+GAP = 24  # points around the window
 
 # The window gets these variables only, and none of the program that runs the script.
 ENV = {name: os.environ[name] for name in ('HOME', 'USER', 'TMPDIR')}
@@ -49,9 +49,9 @@ def kitty(desktop, number, area, theme, folder):
     x, y, width, height = area
     socket = f'{folder}/{theme}.sock'
     options = {'remember_window_size': 'no', 'initial_window_width': width - 2 * GAP,
-               'initial_window_height': height - 2 * GAP - TITLE, 'enabled_layouts': 'splits', 'font_size': 12,
+               'initial_window_height': height - 2 * GAP, 'enabled_layouts': 'splits', 'font_size': 12,
                'allow_remote_control': 'yes', 'inactive_text_alpha': 1, 'scrollbar': 'never', 'cursor_blink_interval': 0}
-    line = [KITTY, '--position', f'{x + GAP}x{y + GAP + TITLE}', '--listen-on', f'unix:{socket}', '-d', DEMO, '--title', 'LaTeX']
+    line = [KITTY, '--position', f'{x + GAP}x{y + GAP}', '--listen-on', f'unix:{socket}', '-d', DEMO, '--title', 'LaTeX']
     for name, value in options.items():
         line += ['-o', f'{name}={value}']
     line += ['micro', '-colorscheme', 'simple', '-softwrap', 'true', '-wordwrap', 'true', 'ringdown.tex']
@@ -71,7 +71,7 @@ def kitty(desktop, number, area, theme, folder):
         control('launch', '--location=hsplit', '--bias=42', '--cwd', DEMO, '--var', 'role=build', '/bin/zsh', '-il')
         time.sleep(1.5)
         control('send-text', '--match', 'var:role=build', '--stdin', text=f' clear; {BUILD}\r')
-        for _ in range(40):
+        for _ in range(100):
             time.sleep(0.5)
             if 'Output written' in control('get-text', '--match', 'var:role=build').stdout:
                 break
@@ -100,11 +100,11 @@ def ghostty(desktop, number, area, theme, folder):
     home = bookokrat_home(folder, theme)
     program = f'{folder}/{theme}.sh'
     with open(program, 'w') as file:
-        file.write(f'#!/bin/zsh\ncd {DEMO}\nprintf "\\e]2;LaTeX\\a"\nexport PATH={ENV["PATH"]}\n'
+        file.write(f'#!/bin/zsh\ncd {DEMO}\n{REPO}/ghostty/title.zsh "micro ringdown.tex"\nexport PATH={ENV["PATH"]}\n'
                    'exec micro -backup false -colorscheme simple -softwrap true -wordwrap true ringdown.tex +140:1\n')
     os.chmod(program, 0o755)
     # Ghostty takes its size in cells, here of the font size 12, and adds the padding twice.
-    options = {'font-size': 12, 'window-width': int((width - 2 * GAP - 40) / 7), 'window-height': int((height - 2 * GAP - TITLE - 40) / 16),
+    options = {'font-size': 12, 'window-width': int((width - 2 * GAP - 40) / 7), 'window-height': int((height - 2 * GAP - 80) / 16),
                'window-position-x': GAP, 'window-position-y': GAP, 'window-save-state': 'never', 'title': 'LaTeX',
                'quit-after-last-window-closed': 'true', 'auto-update': 'off', 'scrollbar': 'never', 'unfocused-split-opacity': 1}
     line = ['open', '-na', 'Ghostty.app', '--args', *(f'--{name}={value}' for name, value in options.items()), '-e', program]
@@ -131,7 +131,7 @@ def ghostty(desktop, number, area, theme, folder):
         source, done = ask('return id of terminal 1 of front window'), f'{folder}/{theme}.done'
         # The split of the PDF waits for this build. bookokrat gets a home folder of its own, so it leaves the real settings alone.
         reader = f'/opt/homebrew/bin/bookokrat --zen-mode {DEMO}/ringdown.pdf'
-        book = split(source, 'right', f"/bin/sh -c 'until [ -e {done} ]; do sleep 0.2; done; HOME={home} exec {reader}'")
+        book = split(source, 'right', f"/bin/sh -c 'until [ -e {done} ]; do sleep 0.2; done; {REPO}/ghostty/title.zsh ringdown.pdf; HOME={home} exec {reader}'")
         act(source, f'resize_split:left,{int(0.04 * width)}')
         build = split(source, 'down')
         act(source, f'resize_split:down,{int(0.08 * height)}')
