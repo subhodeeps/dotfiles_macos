@@ -41,7 +41,7 @@ def handle_result(args, data, target_window_id, boss, extra_cli_args, *a):
             tab = window and window.tabref()
             if tab and tab.num_window_groups == 1:
                 tab.goto_layout('splits')
-            boss.launch('--type=window', '--location=vsplit', '--cwd', os.path.dirname(path), '--title', os.path.basename(path),
-                        BOOKOKRAT, '--zen-mode', path)
+            boss.launch('--type=window', '--location=vsplit', '--spacing=padding=0', '--cwd', os.path.dirname(path),
+                        '--title', os.path.basename(path), BOOKOKRAT, '--zen-mode', path)
         else:
             boss.show_error('File not found', path)
