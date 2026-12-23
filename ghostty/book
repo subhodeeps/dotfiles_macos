@@ -1,0 +1,25 @@
+#!/usr/bin/osascript
+-- book FILE: open a PDF or EPUB file (full path) in bookokrat, in a split on the right of the active one.
+-- Ghostty cannot start a program with a key, so the function book in zsh/.zshrc calls this script.
+-- book --close TTY: close the split with this terminal. Ghostty 1.4.0 keeps the split of a program that has ended,
+-- also with "wait after command" set to false, so the split calls this at its end.
+on run argv
+	if item 1 of argv is "--close" then
+		tell application "Ghostty"
+			repeat with aPane in terminals
+				if (tty of aPane) is (item 2 of argv) then
+					close aPane
+					return
+				end if
+			end repeat
+		end tell
+		return
+	end if
+	set program to "/opt/homebrew/bin/bookokrat --zen-mode \"$0\"; ~/.config/ghostty/book --close $(tty)"
+	tell application "Ghostty"
+		set options to new surface configuration
+		set command of options to "/bin/sh -c " & quoted form of program & " " & quoted form of (item 1 of argv)
+		split (focused terminal of selected tab of front window) direction right with configuration options
+	end tell
+	return
+end run

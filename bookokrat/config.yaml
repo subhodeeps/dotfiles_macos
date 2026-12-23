@@ -189,4 +189,5 @@ custom_themes:
 nav_panel_width: null
 lookup_command: null
 lookup_display: popup
-synctex_editor: "~/.config/kitty/to_source.py {line}"
+# Kitty by default, and the script of Ghostty only in Ghostty
+synctex_editor: "[ $TERM = xterm-ghostty ] && ~/.config/ghostty/to_source.py {line} || ~/.config/kitty/to_source.py {line}"

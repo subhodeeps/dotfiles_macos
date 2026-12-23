@@ -18,3 +18,7 @@ demo/build/
 *.synctex.gz
 *.toc
 *Notes.bib
+
+# micro writes these beside its settings
+micro/backups/
+micro/buffers/
