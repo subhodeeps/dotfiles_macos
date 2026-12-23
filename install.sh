@@ -48,5 +48,8 @@ link mactop/config.json "$HOME/.mactop/config.json"
 # btop
 link btop "$HOME/.config/btop"
 
+# bookokrat: the folder, because the program replaces a link to the file
+link bookokrat "$HOME/.config/bookokrat"
+
 # Hide the "Last login: ..." line in new terminals
 touch "$HOME/.hushlogin"

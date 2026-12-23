@@ -13,6 +13,8 @@ brew "fastfetch"  # greeting
 brew "micro"      # editor
 brew "mactop"     # system monitor
 brew "btop"       # system monitor with a list of processes
+brew "bookokrat"  # PDF and EPUB files, Cmd+Shift+O in Kitty
+brew "poppler"    # pdftocairo: PDF pages as pictures
 brew "rust"       # builds purrtex
 
 # Terminal and font

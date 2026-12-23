@@ -2,6 +2,7 @@ kitty/local.conf
 .DS_Store
 zsh/local.zsh
 __pycache__/
+bookokrat/*.bak
 .vscode/
 .idea/
 demo/Manifest.toml

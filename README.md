@@ -17,6 +17,7 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 * System information: [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
 * System monitors: [mactop](https://github.com/metaspartan/mactop) (Dracula theme), [btop](https://github.com/aristocratos/btop) (Spacemacs theme)
 * Math and images: [purrtex](https://github.com/subhodeeps/purrtex), `kitten icat`
+* PDF and EPUB files: [bookokrat](https://github.com/bugzmanov/bookokrat) (Spacemacs theme), [Poppler](https://poppler.freedesktop.org/)
 * Editor: [Micro](https://micro-editor.github.io/)
 * Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
 * Packages: [Homebrew](https://brew.sh/) (`Brewfile`)
@@ -31,6 +32,7 @@ dotfiles_macos/
 │   ├── kitty.conf
 │   ├── current-theme.conf
 │   ├── paste.py                # Cmd+V for text and images
+│   ├── book.py                 # Cmd+Shift+O for PDF and EPUB files
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
 ├── ghostty/                    # ~/.config/ghostty
@@ -43,7 +45,8 @@ dotfiles_macos/
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
 ├── btop/                       # ~/.config/btop, with the theme
-├── demo/                       # Logistic map: CPU and GPU code, data, figure, note
+├── bookokrat/                  # ~/.config/bookokrat, with the theme
+├── demo/                       # Logistic map: CPU and GPU code, data, figure, note; a sample PDF
 ├── wallpaper/                  # Desktop wallpaper
 ├── utils/                      # Scripts for the screenshots and the link previews
 └── screenshot/
@@ -109,9 +112,19 @@ python demo/plot.py           # draws bifurcation.png from it
 kitten icat demo/bifurcation.png
 ```
 
-## PDF files
+## PDF and EPUB files
 
-`kitten icat` shows pictures. It cannot read PDF files, so convert a page first, with `pdftocairo` from [Poppler](https://poppler.freedesktop.org/) (`brew install poppler`):
+[bookokrat](https://github.com/bugzmanov/bookokrat) shows PDF and EPUB files in Kitty and Ghostty, with the pages in the colors of the terminal. <kbd>I</kbd> (with <kbd>Shift</kbd>) switches a PDF to its own colors, and <kbd>Q</kbd> quits.
+
+```bash
+bookokrat demo/photon_sphere.pdf
+```
+
+In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or letter on each PDF and EPUB file named on the screen, also in a Claude Code conversation. Type it to open the file in a split on the right. A name with spaces is found only between quotes, and a relative path starts at the folder of the program in the window.
+
+<kbd>Space</kbd> <kbd>T</kbd> lists the themes. Besides Spacemacs, `bookokrat/config.yaml` has the six of [zotero-reader](https://github.com/subhodeeps/zotero-reader): Mist, Dracula, Dark, Black, Snow and Sepia. For an EPUB file in a light theme (Mist, Snow, Sepia), set `transparent_background: false` there, or the dark text lies on the dark window.
+
+`kitten icat` shows pictures. It cannot read PDF files, so for a single page at the prompt convert it first with `pdftocairo` from Poppler:
 
 ```bash
 pdftocairo -png -singlefile -r 150 -f 3 paper.pdf - | kitten icat     # page 3
@@ -141,7 +154,8 @@ The icon of `purrtex` is in [its repository](https://github.com/subhodeeps/purrt
 
 ## Credits
 
-* The colors of Kitty, Ghostty and `btop` are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
+* The colors of Kitty, Ghostty, `btop` and `bookokrat` are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
+* The background and text colors of the other `bookokrat` themes are from the [Zotero reader](https://github.com/zotero/reader) (Dark, Black, Snow, Sepia), from Zotero (Mist) and from [Dracula](https://draculatheme.com).
 * The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
 * The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
 * The projects that `purrtex` learned from are listed in its [README](https://github.com/subhodeeps/purrtex#related-projects).
