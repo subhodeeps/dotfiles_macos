@@ -169,6 +169,7 @@ The icon of `purrtex` is in [its repository](https://github.com/subhodeeps/purrt
 * The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
 * The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
 * The projects that `purrtex` learned from are listed in its [README](https://github.com/subhodeeps/purrtex#related-projects).
+* The author wrote the LaTeX note and developed the codes that produce its figures.
 
 The programs, plugins and fonts named above belong to their authors and keep their own licenses. This repository contains only their configuration. The icons are not the official icons of Kitty and Ghostty.
 
