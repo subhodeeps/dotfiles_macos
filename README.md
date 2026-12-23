@@ -18,9 +18,11 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 * System monitors: [mactop](https://github.com/metaspartan/mactop) (Dracula theme), [btop](https://github.com/aristocratos/btop) (Spacemacs theme)
 * Math and images: [purrtex](https://github.com/subhodeeps/purrtex), `kitten icat`
 * PDF and EPUB files: [bookokrat](https://github.com/bugzmanov/bookokrat) (Spacemacs theme), [Poppler](https://poppler.freedesktop.org/)
-* Editor: [Micro](https://micro-editor.github.io/)
+* Editor: [Micro](https://micro-editor.github.io/), with SyncTeX to bookokrat
 * Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
 * Packages: [Homebrew](https://brew.sh/) (`Brewfile`)
+
+[SHORTCUTS.md](SHORTCUTS.md) lists the keys, also those that open and close splits.
 
 ## Repository layout
 
@@ -28,11 +30,13 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 dotfiles_macos/
 ├── Brewfile                    # Packages, font and apps
 ├── install.sh                  # Links the configs into place
+├── SHORTCUTS.md                # Keys of Kitty, bookokrat and btop
 ├── kitty/                      # ~/.config/kitty
 │   ├── kitty.conf
 │   ├── current-theme.conf
 │   ├── paste.py                # Cmd+V for text and images
 │   ├── book.py                 # Cmd+Shift+O for PDF and EPUB files
+│   ├── to_source.py            # From the PDF to the LaTeX source
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
 ├── ghostty/                    # ~/.config/ghostty
@@ -46,7 +50,8 @@ dotfiles_macos/
 ├── mactop/                     # ~/.mactop/config.json
 ├── btop/                       # ~/.config/btop, with the theme
 ├── bookokrat/                  # ~/.config/bookokrat, with the theme
-├── demo/                       # Logistic map: CPU and GPU code, data, figure, note; a sample PDF
+├── micro/                      # ~/.config/micro: from the LaTeX source to the PDF
+├── demo/                       # Logistic map: CPU and GPU code, data, figure, note; a LaTeX note with its build script
 ├── wallpaper/                  # Desktop wallpaper
 ├── utils/                      # Scripts for the screenshots and the link previews
 └── screenshot/
@@ -104,7 +109,7 @@ A terminal pastes only text, so Claude Code normally needs <kbd>Ctrl</kbd>+<kbd>
 
 ## Demo
 
-[`demo/`](demo/README.md) computes the bifurcation diagram of the logistic map with code from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia), on the CPU and on the GPU with [Metal.jl](https://metal.juliagpu.org/stable/). The [note](demo/logistic.md) explains the map.
+[`demo/`](demo/README.md) computes the bifurcation diagram of the logistic map with code from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia), on the CPU and on the GPU with [Metal.jl](https://metal.juliagpu.org/stable/). The [note](demo/logistic.md) explains the map. The folder also has a two-page LaTeX note on the photon sphere of a black hole, with its figures, references and build script.
 
 ```bash
 julia demo/bifurcation.jl     # writes bifurcation.csv
@@ -122,7 +127,11 @@ bookokrat demo/photon_sphere.pdf
 
 In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or letter on each PDF and EPUB file named on the screen, also in a Claude Code conversation. Type it to open the file in a split on the right. A name with spaces is found only between quotes, and a relative path starts at the folder of the program in the window.
 
-<kbd>Space</kbd> <kbd>T</kbd> lists the themes. Besides Spacemacs, `bookokrat/config.yaml` has the six of [zotero-reader](https://github.com/subhodeeps/zotero-reader): Mist, Dracula, Dark, Black, Snow and Sepia. For an EPUB file in a light theme (Mist, Snow, Sepia), set `transparent_background: false` there, or the dark text lies on the dark window.
+<kbd>Space</kbd> <kbd>T</kbd> lists the themes. Besides Spacemacs, `bookokrat/config.yaml` has the six of [zotero-reader](https://github.com/subhodeeps/zotero-reader): Mist, Dracula, Dark, Black, Snow and Sepia. bookokrat paints its own background, so its split is solid while the others stay translucent; `transparent_background: true` changes that.
+
+![A LaTeX source in micro, its build and the PDF in bookokrat with the theme Snow, in three Kitty splits](demo/latex_snow.png)
+
+The picture shows a LaTeX source in micro, its build, and the PDF in the theme Snow. SyncTeX leads from a line of the source to its place on the page and back. [demo/latex.md](demo/latex.md) explains the setup and has a picture in the Spacemacs theme.
 
 `kitten icat` shows pictures. It cannot read PDF files, so for a single page at the prompt convert it first with `pdftocairo` from Poppler:
 
