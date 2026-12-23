@@ -125,10 +125,28 @@ float title(vec2 p) {
     return sum / float(n * n);
 }
 
+vec4 screen(vec2 p) { return texture(iChannel0, p / iResolution.xy); }
+
+// The color of the page if a program such as bookokrat paints the whole split in one color. The background of the
+// terminal is translucent, so alpha tells them apart. The corners are taken inside the text area.
+bool page(out vec4 color) {
+    vec2 low = vec2(12.0, 33.0) * float(SCALE), high = iResolution.xy - vec2(24.0, 36.0) * float(SCALE);
+    color = screen(low);
+    vec4 a = abs(screen(high) - color), b = abs(screen(vec2(low.x, high.y)) - color), c = abs(screen(vec2(high.x, low.y)) - color);
+    vec4 most = max(a, max(b, c));
+    return color.a > 0.99 && max(max(most.r, most.g), max(most.b, most.a)) < 0.01;
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-    fragColor = texture(iChannel0, fragCoord / iResolution.xy);
-    if (fragCoord.y < TOP + LETTER.y)
-        fragColor = mix(fragColor, vec4(vec3(iFocus > 0 ? 1.0 : 0.75), 1.0), title(fragCoord));
+    fragColor = screen(fragCoord);
+    vec4 color;
+    bool painted = page(color);
+    if (painted && fragColor.a < 0.99) fragColor = color;   // the edge and the title
+    if (fragCoord.y < TOP + LETTER.y) {
+        float text = iFocus > 0 ? 1.0 : 0.75;
+        if (painted && dot(color.rgb, vec3(0.299, 0.587, 0.114)) > 0.5) text = 1.0 - text;
+        fragColor = mix(fragColor, vec4(vec3(text), 1.0), title(fragCoord));
+    }
     if (iFocus == 0) return;
     // Distance to the edge of a rectangle with round corners, negative inside
     vec2 half_size = 0.5 * iResolution.xy;

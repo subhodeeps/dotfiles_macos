@@ -36,6 +36,7 @@ dotfiles_macos/
 │   ├── paste.py                # Cmd+V for text and images
 │   ├── book.py                 # Cmd+Shift+O for PDF and EPUB files
 │   ├── to_source.py            # From the PDF to the LaTeX source
+│   ├── window_title_bar.py     # Gives the title of a PDF the color of its page
 │   ├── SHORTCUTS.md            # Keys in Kitty
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
