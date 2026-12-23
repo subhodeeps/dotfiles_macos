@@ -2,7 +2,7 @@
 
 Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1.
 
-![Kitty with fastfetch, lsd, bat and mactop](screenshot/screenshot.png)
+![Kitty with fastfetch, lsd, bat, a Julia program on the CPU and the GPU, and mactop](screenshot/screenshot.png)
 
 ![A plot, formulas and a Markdown note in Kitty](screenshot/latex.png)
 
@@ -35,7 +35,7 @@ dotfiles_macos/
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
 ├── mdtex/                      # LaTeX and Markdown viewer
-├── demo/                       # Logistic map: code, data, figure, note
+├── demo/                       # Logistic map: CPU and GPU code, data, figure, note
 ├── wallpaper/                  # Desktop wallpaper
 └── screenshot/
 ```
@@ -83,16 +83,26 @@ $E = mc^2$                 typed at the prompt
 mdtex demo/logistic.md     a Markdown file
 ```
 
+It also draws the math in reStructuredText, AsciiDoc and plain text, and in the output of [glow](https://github.com/charmbracelet/glow) and [mdcat](https://github.com/BIRSAx2/mdcat).
+
 In Claude Code, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply with its math typeset.
 
 ## Demo
 
-`demo/` computes the bifurcation diagram of the logistic map with code from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia). The [note](demo/logistic.md) explains the map.
+[`demo/`](demo/README.md) computes the bifurcation diagram of the logistic map with code from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia), on the CPU and on the GPU with [Metal.jl](https://metal.juliagpu.org/stable/). The [note](demo/logistic.md) explains the map.
 
 ```bash
 julia demo/bifurcation.jl     # writes bifurcation.csv
 python demo/plot.py           # draws bifurcation.png from it
 kitten icat demo/bifurcation.png
+```
+
+## PDF files
+
+`kitten icat` shows pictures. It cannot read PDF files, so convert a page first, with `pdftocairo` from [Poppler](https://poppler.freedesktop.org/) (`brew install poppler`):
+
+```bash
+pdftocairo -png -singlefile -r 150 -f 3 paper.pdf - | kitten icat     # page 3
 ```
 
 ## Kitty icon
@@ -104,3 +114,16 @@ rm /var/folders/*/*/*/com.apple.dock.iconcache; killall Dock   # Dock
 killall Finder                                                 # Applications folder
 killall "Siri AI"                                              # Search (macOS 27)
 ```
+
+## Credits
+
+* The colors of Kitty are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
+* The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
+* The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
+* The projects that `mdtex` learned from are listed in its [README](mdtex/README.md#related-projects).
+
+The programs, plugins and fonts named above belong to their authors and keep their own licenses. This repository contains only their configuration. The icon is not the official icon of Kitty.
+
+The author used Generative AI in setting up and organizing this repository. The configurations are written for two particular Macs and come without any warranty, so read `install.sh` before you run it.
+
+<p align="center"><img src="kitty/icon/strip.png" width="480" alt="The Kitty icon in use and its three variants"></p>
