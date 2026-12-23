@@ -12,6 +12,7 @@ brew "bat"        # cat, less and man pages
 brew "fastfetch"  # greeting
 brew "micro"      # editor
 brew "mactop"     # system monitor
+brew "btop"       # system monitor with a list of processes
 brew "rust"       # builds purrtex
 
 # Terminal and font

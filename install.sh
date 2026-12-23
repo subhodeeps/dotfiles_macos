@@ -45,5 +45,8 @@ cargo install --quiet --path "$PURRTEX" --root "$HOME/.local"
 # mactop
 link mactop/config.json "$HOME/.mactop/config.json"
 
+# btop
+link btop "$HOME/.config/btop"
+
 # Hide the "Last login: ..." line in new terminals
 touch "$HOME/.hushlogin"

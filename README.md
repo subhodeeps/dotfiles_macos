@@ -15,7 +15,7 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 * Shell: [Zsh](https://www.zsh.org/) (plugins from [Oh My Zsh](https://ohmyz.sh/))
 * Prompt: [Starship](https://starship.rs/)
 * System information: [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
-* System monitor: [mactop](https://github.com/metaspartan/mactop) (Dracula theme)
+* System monitors: [mactop](https://github.com/metaspartan/mactop) (Dracula theme), [btop](https://github.com/aristocratos/btop) (Spacemacs theme)
 * Math and images: [purrtex](https://github.com/subhodeeps/purrtex), `kitten icat`
 * Editor: [Micro](https://micro-editor.github.io/)
 * Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
@@ -42,6 +42,7 @@ dotfiles_macos/
 ├── starship/                   # ~/.config/starship.toml
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
+├── btop/                       # ~/.config/btop, with the theme
 ├── demo/                       # Logistic map: CPU and GPU code, data, figure, note
 ├── wallpaper/                  # Desktop wallpaper
 ├── utils/                      # Scripts for the screenshots and the link previews
@@ -140,7 +141,7 @@ The icon of `purrtex` is in [its repository](https://github.com/subhodeeps/purrt
 
 ## Credits
 
-* The colors of Kitty and Ghostty are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
+* The colors of Kitty, Ghostty and `btop` are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
 * The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
 * The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
 * The projects that `purrtex` learned from are listed in its [README](https://github.com/subhodeeps/purrtex#related-projects).
