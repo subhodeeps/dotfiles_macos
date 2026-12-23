@@ -31,6 +31,9 @@ link starship/starship.toml "$HOME/.config/starship.toml"
 # Fastfetch (Mac version kept)
 link fastfetch "$HOME/.config/fastfetch"
 
+# mdtex
+link mdtex/mdtex "$HOME/.local/bin/mdtex"
+
 # mactop
 link mactop/config.json "$HOME/.mactop/config.json"
 

@@ -4,6 +4,8 @@ A collection of configuration files for the terminal environment on Apple Silico
 
 ![Terminal Environment](screenshot/screenshot.png)
 
+![LaTeX and images in Kitty](screenshot/latex.png)
+
 ## Components
 
 * **Terminal:** [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon)
@@ -12,6 +14,7 @@ A collection of configuration files for the terminal environment on Apple Silico
 * **Prompt:** [Starship](https://starship.rs/)
 * **System Info:** [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
 * **System Monitor:** [mactop](https://github.com/metaspartan/mactop) (Dracula theme)
+* **Maths and Images:** [mdtex](mdtex/README.md), `kitten icat`
 * **Editor:** [Micro](https://micro-editor.github.io/)
 * **Command Line:** [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
 * **Packages:** [Homebrew](https://brew.sh/) (`Brewfile`)
@@ -31,6 +34,8 @@ dotfiles_macos/
 ├── starship/                   # ~/.config/starship.toml
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
+├── mdtex/                      # LaTeX and Markdown viewer
+├── demo/                       # Logistic map: code, data, figure, note
 ├── wallpaper/                  # Desktop wallpaper
 └── screenshot/
 ```
@@ -70,7 +75,28 @@ These files are optional and ignored by git:
 * `kitty/local.conf`: Kitty settings for one Mac, such as `font_size 13.0`
 * `zsh/local.zsh`: extra variables, aliases and paths
 
-### Kitty Icon
+## LaTeX in the Terminal
+
+[`mdtex`](mdtex/README.md) shows LaTeX and Markdown with typeset maths. It needs [TeX Live](https://www.tug.org/mactex/).
+
+```bash
+mdtex -e 'E = mc^2'
+mdtex demo/logistic.md
+```
+
+In Claude Code, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply with its maths typeset.
+
+## Demo
+
+`demo/` holds the bifurcation diagram of the logistic map. The calculation comes from [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
+
+```bash
+julia demo/bifurcation.jl     # writes bifurcation.csv
+python demo/plot.py           # draws bifurcation.png from it
+kitten icat demo/bifurcation.png
+```
+
+## Kitty Icon
 
 Kitty applies `kitty/kitty.app.icns` when it starts. Quit it with <kbd>Cmd</kbd>+<kbd>Q</kbd> and reopen it once. If the old icon still shows, restart the app showing it:
 

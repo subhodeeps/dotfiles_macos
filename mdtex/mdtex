@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Show LaTeX and Markdown in Kitty, with typeset maths and pictures.
+
+    mdtex -e 'E = mc^2'  a formula
+    mdtex paper.tex      a LaTeX file: a whole document or just formulas
+    mdtex note.md        a Markdown file (or stdin)
+    mdtex --claude       Claude Code's last reply in this folder
+    --wait               wait for a key before closing
+
+$...$ and $$...$$ are typeset by LaTeX (latex + dvipng) and drawn with Kitty's
+graphics protocol; headings use its text-sizing protocol.
+"""
+import base64, fcntl, json, math, os, re, shutil, struct, subprocess, sys, tempfile, termios, tty, unicodedata
+from collections import namedtuple
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+os.environ["PATH"] += ":/Library/TeX/texbin:/opt/homebrew/bin:/Applications/kitty.app/Contents/MacOS"
+
+# The terminal font, as fractions of its size (JetBrains Mono)
+FONT_LINE, FONT_ASCENT, FONT_XHEIGHT = 1.32, 1.02, 0.55
+# Maths is scaled so that its lowercase letters are as tall as the text's.
+# Computer Modern's are short, so this comes to 1.28 times the text size.
+MATH_SCALE = FONT_XHEIGHT / 0.4306
+MATH_SIZES = "{10}{10}{8}{6}"  # script sizes: 80% and 60%, as OpenType suggests (TeX: 70%, 50%)
+SPILL_UP, SPILL_DOWN = 0.22, 0.08  # how far a formula may reach into the next lines, in rows
+INK = (0.80, 0.80, 0.80)  # maths colour
+BOLD, DIM, ITALIC, CODE, HEAD, OFF = "\033[1m", "\033[2m", "\033[3m", "\033[36m", "\033[1;35m", "\033[0m"
+UNSAFE = re.compile(r"\\(input|include\w*|open(in|out)|read|write\d*|immediate|csname|catcode|special|usepackage|def|let|loop)\b|\^\^")
+MATH = re.compile(r"(`+)(?:.+?)\1|\\\$|\$\$(.+?)\$\$|\\\[(.+?)\\\]|\\\((.+?)\\\)|\$(?=[^\s$])([^$\n]*?[^\s$\\])\$(?![\w$])", re.S)
+MARK = re.compile("\ue000(\\d+)\ue001")
+# A drawn formula. It takes `cells` columns of its line; the picture is cols x rows
+# and starts `up` rows higher. `above`, `below`: blank rows it needs around the line.
+Formula = namedtuple("Formula", "png cols rows cells up above below")
+
+
+def screen():
+    try:
+        rows, cols, w, h = struct.unpack("HHHH", fcntl.ioctl(1, termios.TIOCGWINSZ, bytes(8)))
+    except OSError:
+        rows = cols = w = h = 0
+    return cols or 80, (w // cols if w and cols else 17), (h // rows if h and rows else 36)
+
+
+def last_reply():
+    root = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", os.getcwd())
+    logs = sorted(root.glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
+    if not logs:  # the folder may have been renamed since: go by the one it is in now
+        here = f'"cwd":{json.dumps(os.getcwd())}'
+        recent = sorted(root.parent.glob("*/*.jsonl"), key=lambda p: -p.stat().st_mtime)[:20]
+        logs = [p for p in recent if here in p.read_text(encoding="utf-8", errors="replace")][:1]
+    if not logs:
+        sys.exit(f"No Claude Code conversation found for {os.getcwd()}")
+    texts = []
+    for line in logs[-1].open(encoding="utf-8"):
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("isSidechain") or e.get("isMeta") or e.get("type") not in ("user", "assistant"):
+            continue
+        body = e["message"]["content"]
+        parts = [body] if isinstance(body, str) else [b["text"] for b in body if b.get("type") == "text"]
+        if e["type"] == "user" and parts:
+            texts = []
+        elif e["type"] == "assistant":
+            texts += parts
+    return "\n\n".join(texts)
+
+
+def resolution(ch):
+    """Dots per inch at which 10pt maths matches the text."""
+    return 7.227 * MATH_SCALE * ch / FONT_LINE
+
+
+def typeset(formulas, cols, cw, ch):
+    """[(source, is_display, side)] -> [Formula or None]; side: where text touches it"""
+    done = [None] * len(formulas)
+    ok = [i for i, (s, *_) in enumerate(formulas) if not UNSAFE.search(s) and balanced(s)]
+    if not ok or not shutil.which("latex"):
+        return done
+    dpi = resolution(ch)
+    page = [r"\documentclass[10pt]{article}\usepackage{amsmath,amssymb,bm}",
+            r"\IfFileExists{mlmodern.sty}{\usepackage{mlmodern}}{}",  # sturdier Computer Modern
+            rf"\DeclareMathSizes{MATH_SIZES}\newsavebox\M\begin{{document}}"]
+    for n, i in enumerate(ok, 1):
+        s, display, _ = formulas[i]
+        s = re.sub(r"\\(begin|end)\{(align|gather)\*?\}", r"\\\1{\2ed}", s)
+        s = re.sub(r"\\(begin|end)\{equation\*?\}|\\(label|tag)\{[^}]*\}", "", s).strip()
+        style = r"\displaystyle " if display else ""
+        page.append(rf"\typeout{{FORMULA {i}}}\sbox\M{{${style}{s}$}}"
+                    r"\typeout{SIZE \the\wd\M\space\the\ht\M\space\the\dp\M}"
+                    rf"\global\count0={n} \shipout\hbox{{\copy\M}}")
+    page.append(r"\end{document}")
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "m.tex").write_text("\n".join(page), encoding="utf-8")
+        run = lambda *a: subprocess.run(a, cwd=tmp, capture_output=True, timeout=30, env={**os.environ, "openout_any": "p", "max_print_line": "1000"})
+        try:
+            log = run("latex", "-no-shell-escape", "-interaction=nonstopmode", "m.tex").stdout.decode(errors="replace")
+        except subprocess.TimeoutExpired:
+            return done
+
+        def draw(job):
+            n, part = job
+            size = re.search(r"^SIZE ([\d.]+)pt ([\d.]+)pt (-?[\d.]+)pt", part, re.M)
+            if not size or re.search(r"^! ", part, re.M):
+                return
+            i = int(part.split(None, 1)[0])
+            _, display, side = formulas[i]
+            w, h, d = (float(x) * dpi / 72.27 for x in size.groups())
+            if display:
+                cells = wide = math.ceil((w + 2) / cw)
+                rows, up, above, below = math.ceil((h + d) / ch + 0.25), 0, 0, 0
+                x, y = 1, (rows * ch - h - d) / 2
+            else:
+                base = FONT_ASCENT / FONT_LINE
+                over, under = h / ch - base, d / ch - (1 - base)
+                up, down = max(0, math.ceil(over)), max(0, math.ceil(under))
+                above, below = max(0, math.ceil(over - SPILL_UP)), max(0, math.ceil(under - SPILL_DOWN))
+                cells = max(1, math.ceil(w / cw - 0.25))
+                spare = max(0, cells * cw - w)
+                x = {"left": 0, "right": spare}.get(side, spare / 2)
+                wide, rows = math.ceil((x + w + 1) / cw), up + 1 + down
+                y = (up + base) * ch - h
+            png = Path(tmp, f"{n}.png")
+            pt = lambda px: f"{px * 72.27 / dpi:.4f}pt"
+            run("dvipng", "-q", "-pp", str(n), "-D", f"{dpi:.3f}", "-T", f"{pt(wide * cw + .5)},{pt(rows * ch + .5)}",
+                "-O", f"{pt(x)},{pt(y)}", "-bg", "Transparent", "-fg", "rgb %.3f %.3f %.3f" % INK, "-o", png.name, "m.dvi")
+            if png.exists():
+                fit = min(1, (cols - 4) / wide)
+                if fit < 1:
+                    wide, rows, cells = int(wide * fit), max(1, round(rows * fit)), int(wide * fit)
+                done[i] = Formula(png.read_bytes(), wide, rows, cells, up, above, below)
+
+        with ThreadPoolExecutor(8) as pool:
+            list(pool.map(draw, enumerate(re.split(r"^FORMULA ", log, flags=re.M)[1:], 1)))
+    return done
+
+
+def document(path, cols, cw, ch):
+    """Typeset a whole .tex document and draw its pages."""
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {**os.environ, "openout_any": "p", "TEXINPUTS": f".:{path.parent.resolve()}:"}
+        run = lambda *a: subprocess.run(a, cwd=tmp, capture_output=True, timeout=120, env=env)
+        for _ in range(2):  # twice, for references
+            log = run("latex", "-no-shell-escape", "-interaction=nonstopmode", "-jobname=doc", str(path.resolve())).stdout.decode(errors="replace")
+        problem = re.search(r"^! .*(?:\n.*){0,3}?\nl\.\d+.*|^! .*", log, re.M)
+        if problem:
+            print(f"{CODE}{problem.group(0)}{OFF}")
+        if not Path(tmp, "doc.dvi").exists():
+            sys.exit(1)
+        run("dvipng", "-q", "-D", f"{resolution(ch):.3f}", "-T", "tight", "-bg", "Transparent", "-fg", "rgb %.3f %.3f %.3f" % INK, "-o", "p%04d.png", "doc.dvi")
+        for page in sorted(Path(tmp).glob("p*.png")):
+            png = page.read_bytes()
+            w, h = struct.unpack(">II", png[16:24])
+            fit = min(1, (cols - 4) * cw / w)
+            sys.stdout.write(block(png, max(1, round(w * fit / cw)), max(1, round(h * fit / ch))) + "\n")
+
+
+def balanced(s):
+    depth = 0
+    for c in re.sub(r"\\.", "", s, flags=re.S):
+        depth += (c == "{") - (c == "}")
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def picture(png, c, r):
+    data, out = base64.standard_b64encode(png).decode(), []
+    for i in range(0, len(data), 4096):
+        head = f"a=T,f=100,c={c},r={r},C=1,q=2," if i == 0 else ""
+        out.append(f"\033_G{head}m={int(i + 4096 < len(data))};{data[i:i + 4096]}\033\\")
+    return "".join(out)
+
+
+def block(png, c, r, indent=2):
+    # make room first, so a picture at the bottom of the window is not cut off
+    return "\n" * r + f"\033[{r}A" + f"\033[{indent}C" + picture(png, c, r) + f"\033[{r}B\r"
+
+
+def put(bits):
+    """Write one line of text and formulas."""
+    maths = [b for b in bits if isinstance(b, Formula)]
+    room = max((b.rows - b.up - 1 for b in maths), default=0)
+    out = ["\n" * max((b.above for b in maths), default=0)]
+    if room:
+        out.append("\n" * room + f"\033[{room}A")
+    for b in bits:
+        if isinstance(b, Formula):
+            lift = (f"\033[{b.up}A", f"\033[{b.up}B") if b.up else ("", "")
+            out.append(lift[0] + picture(b.png, b.cols, b.rows) + lift[1] + f"\033[{b.cells}C")
+        else:
+            out.append(b)
+    sys.stdout.write("".join(out) + OFF + "\n" * (1 + max((b.below for b in maths), default=0)))
+
+
+def width(s):
+    s = re.sub(r"\033\[[\d;]*m|\033\]8;;.*?\033\\", "", s)
+    return sum(0 if unicodedata.combining(c) else 2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
+
+
+def style(s):
+    s = re.sub(r"\*\*(.+?)\*\*", BOLD + r"\1" + OFF, s)
+    s = re.sub(r"(?<![\w*])[*_](\S(?:.*?\S)?)[*_](?![\w*])", ITALIC + r"\1" + OFF, s)
+    s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", "\033]8;;\\2\033\\\\\\1\033]8;;\033\\\\", s)
+    return s
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a not in ("--claude", "--wait", "-e")]
+    if args and args[0] in ("-h", "--help") or not sys.argv[1:] and sys.stdin.isatty():
+        sys.exit(__doc__.strip())
+    base = Path(args[0]).parent if args else Path(".")
+    if "-e" in sys.argv:
+        text = "\n\n".join(f"$${a.strip().strip('$')}$$" for a in args or [sys.stdin.read()])
+    elif "--claude" in sys.argv:
+        text = last_reply()
+    elif args:
+        try:
+            text = Path(args[0]).read_text(encoding="utf-8")
+        except OSError as e:
+            sys.exit(f"mdtex: {args[0]}: {e.strerror}")
+        if args[0].endswith(".tex"):
+            if r"\documentclass" in text:
+                return document(Path(args[0]), *screen())
+            if not MATH.search(text):
+                text = "\n\n".join(f"$${t}$$" for t in re.split(r"\n\s*\n", text.strip()))
+    else:
+        text = sys.stdin.read()
+    text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\ue000\ue001]", "", text)
+    cols, cw, ch = screen()
+    formulas, codes = [], []
+
+    def lift(m):
+        if m.group(1):
+            codes.append(m.group(0).strip("`"))
+            return f"\ue002{len(codes) - 1}\ue003"
+        body = m.group(2) or m.group(3)
+        src = body or m.group(4) or m.group(5)
+        if not src:
+            return "$"
+        before, after = m.string[:m.start()][-1:], m.string[m.end():][:1]
+        side = "right" if after.strip() else "left" if before.strip() else ""
+        formulas.append((src, bool(body), side))
+        mark = f"\ue000{len(formulas) - 1}\ue001"
+        return f"\n\n{mark}\n\n" if body else mark
+
+    chunks = re.split(r"(^ *```.*?^ *```[^\n]*$)", text, flags=re.M | re.S)
+    chunks = [c if i % 2 else MATH.sub(lift, c) for i, c in enumerate(chunks)]
+    images = typeset(formulas, cols, cw, ch)
+    code = lambda s: re.sub("\ue002(\\d+)\ue003", lambda m: CODE + codes[int(m.group(1))] + OFF, s)
+    source = lambda i: ("$$%s$$" if formulas[i][1] else "$%s$") % formulas[i][0]
+    out = sys.stdout.write
+
+    def split(s):
+        return [b if k % 2 == 0 else images[int(b)] or source(int(b)) for k, b in enumerate(MARK.split(s)) if b]
+
+    def size(bits):
+        return sum(b.cells if isinstance(b, Formula) else width(b) for b in bits)
+
+    def flow(s, first="", rest=""):
+        """Wrap a paragraph."""
+        line, used = [first], width(first)
+        for n, word in enumerate(code(style(s)).split()):
+            bits = split(word)
+            if n and used + 1 + size(bits) > min(cols - 1, 100):
+                put(line)
+                line, used = [rest], width(rest)
+            elif n:
+                line.append(" ")
+                used += 1
+            line += bits
+            used += size(bits)
+        put(line)
+
+    out("\n")
+    for i, chunk in enumerate(chunks):
+        if i % 2:
+            lang, _, body = chunk.strip().partition("\n")
+            body = body.rsplit("\n", 1)[0] if "\n" in body else ""
+            lang = lang.strip("` ").split(" ")[0]
+            if shutil.which("bat"):
+                cmd = ["bat", "--style=plain", "--color=always", "--paging=never"]
+                shown = subprocess.run(cmd + ["-l", lang or "txt"], input=body.encode(), capture_output=True)
+                body = shown.stdout.decode() if shown.returncode == 0 else body
+            out("\n" + "".join(f"  {l}\n" for l in body.splitlines()) + "\n")
+            continue
+        for para in re.split(r"\n\s*\n", chunk.strip("\n")):
+            lines = para.strip("\n").split("\n")
+            only, pic = MARK.fullmatch(para.strip()), re.fullmatch(r"\s*!\[[^\]]*\]\(([^)\s]+)\)\s*", para)
+            if not para.strip():
+                continue
+            if only and formulas[int(only.group(1))][1]:
+                k = int(only.group(1))
+                out(block(*images[k][:3]) if images[k] else f"  {CODE}{source(k)}{OFF}\n")
+            elif pic and (base / pic.group(1)).is_file():
+                sys.stdout.flush()
+                subprocess.run(["kitten", "icat", "--align", "left", str(base / pic.group(1))])
+            elif all(l.lstrip().startswith("|") for l in lines):
+                rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines if not re.fullmatch(r"[\s|:-]+", l)]
+                cells = [[split((BOLD if y == 0 else "") + code(style(c)) + OFF) for c in r] for y, r in enumerate(rows)]
+                wide = [max(size(r[k]) if k < len(r) else 0 for r in cells) for k in range(max(map(len, cells)))]
+                airy = any(isinstance(b, Formula) and b.rows > 1 and not b.above + b.below for r in cells for c in r for b in c)
+                for y, r in enumerate(cells):
+                    line = []
+                    for k, c in enumerate(r):
+                        line += c + [" " * (wide[k] - size(c) + 3)]
+                    put(line)
+                    if airy and 0 < y < len(cells) - 1:
+                        out("\n")
+                    if y == 0:
+                        out(DIM + "─" * (sum(wide) + 3 * len(wide) - 3) + OFF + "\n")
+            else:
+                run = []
+                for l in lines + [None]:
+                    item = l is not None and re.match(r"(\s*)([-*+]|\d+[.)])\s+(.*)", l)
+                    head = l is not None and re.match(r"(#{1,6})\s+(.*)", l)
+                    if run and (l is None or item or head):
+                        lead, body = run[0]
+                        flow(" ".join([body] + run[1:]), lead, " " * width(lead))
+                        run = []
+                    if head:
+                        big = 2 if len(head.group(1)) == 1 else 1
+                        if big == 2 and not MARK.search(head.group(2)):
+                            out(f"{HEAD}\033]66;s=2;{re.sub('[*`]', '', head.group(2))}\007{OFF}\n\n")
+                        else:
+                            flow(head.group(2), HEAD)
+                    elif item:
+                        dot = "•" if item.group(2) in "-*+" else item.group(2)
+                        run = [(f"{item.group(1)}{dot} ", item.group(3))]
+                    elif l is not None:
+                        run = run + [l.strip()] if run else [("", l.strip().lstrip("> "))]
+            out("\n")
+    sys.stdout.flush()
+    if "--wait" in sys.argv:
+        out(DIM + "press any key to close" + OFF)
+        sys.stdout.flush()
+        keys = os.open("/dev/tty", os.O_RDONLY)
+        old = termios.tcgetattr(keys)
+        try:
+            tty.setcbreak(keys)
+            os.read(keys, 1)
+        finally:
+            termios.tcsetattr(keys, termios.TCSADRAIN, old)
+
+
+if __name__ == "__main__":
+    main()
