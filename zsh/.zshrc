@@ -11,8 +11,9 @@ path=("$HOME/.local/bin" "$HOME/.juliaup/bin" $path)
 export PATH
 
 # --- Greeting: starts first and draws while the rest of this file loads ---
-# It needs 85 columns, and 25 lines with the prompt below. A smaller window starts without it.
-_greeting_fits() { (( COLUMNS >= 85 && LINES >= 30 )) }
+# It needs 85 columns, and 25 lines with the prompt below. A smaller window starts without it,
+# and so does the terminal of VS Code.
+_greeting_fits() { [[ $TERM_PROGRAM != vscode ]] && (( COLUMNS >= 85 && LINES >= 30 )) }
 [[ -t 1 ]] && _greeting_fits && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null)
 
 # --- Oh My Zsh ---
@@ -127,7 +128,7 @@ book() { [[ $TERM_PROGRAM == ghostty ]] && ~/.config/ghostty/book ${1:A} || book
 
 # --- Let the greeting finish before the first prompt ---
 # If the window becomes too small for it, clear it, because the terminal would wrap the logo and the text.
-# Draw it again when it fits. Only until the first command, so that no output of a command is lost.
+# Draw it again when it fits. The first command removes it, because later it cannot be cleared without the output.
 if [[ -t 1 ]]; then
   if [[ -n $_greeting ]]; then
     read -ru $_greeting; exec {_greeting}<&-; _greeting=1
@@ -160,11 +161,18 @@ if [[ -t 1 ]]; then
     fi
     return 0
   }
+  # Enter: the prompt and the command move to the top.
+  _greeting_finish() {
+    (( _greeting )) && [[ -n $BUFFER ]] || return 0
+    _greeting=0; _greeting_clear; zle -R
+  }
   _greeting_end() {
+    add-zle-hook-widget -d line-finish _greeting_finish
     unfunction TRAPWINCH; preexec_functions=(${preexec_functions:#_greeting_end})
     (( ${+_greeting_timer} )) && { zle -F $_greeting_timer; exec {_greeting_timer}<&-; unset _greeting_timer }
     return 0
   }
+  autoload -Uz add-zle-hook-widget && add-zle-hook-widget line-finish _greeting_finish
   preexec_functions+=(_greeting_end)
   TRAPWINCH
 fi
