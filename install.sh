@@ -51,5 +51,9 @@ link btop "$HOME/.config/btop"
 # bookokrat: the folder, because the program replaces a link to the file
 link bookokrat "$HOME/.config/bookokrat"
 
+# micro: Option+J shows the line in the PDF
+link micro/init.lua "$HOME/.config/micro/init.lua"
+link micro/bindings.json "$HOME/.config/micro/bindings.json"
+
 # Hide the "Last login: ..." line in new terminals
 touch "$HOME/.hushlogin"

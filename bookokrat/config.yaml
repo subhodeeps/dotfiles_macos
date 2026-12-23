@@ -1,7 +1,7 @@
 version: 3
 theme: "Spacemacs"
 margin: 0
-transparent_background: true
+transparent_background: false
 pdf_scale: 1
 pdf_pan_shift: 0
 pdf_render_mode: scroll
@@ -59,7 +59,7 @@ book_sort_order: by_name
 custom_themes:
   - scheme: "Spacemacs"
     author: "kitty-themes"
-    base00: "282a2e"    # background
+    base00: "282a2f"    # background; Kitty would show its own color, 282a2e, see-through
     base01: "292b2d"    # status bars
     base02: "5c4c79"    # selection
     base03: "68717b"    # muted text
@@ -189,4 +189,4 @@ custom_themes:
 nav_panel_width: null
 lookup_command: null
 lookup_display: popup
-synctex_editor: null
+synctex_editor: "~/.config/kitty/to_source.py {line}"
