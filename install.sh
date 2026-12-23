@@ -20,6 +20,9 @@ link kitty "$HOME/.config/kitty"
 # Ghostty
 link ghostty "$HOME/.config/ghostty"
 
+# Claude Code: Cmd+V for images
+link claude/keybindings.json "$HOME/.claude/keybindings.json"
+
 # Oh My Zsh + custom plugins
 [ -d "$HOME/.oh-my-zsh" ] || RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ZC="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins"

@@ -30,6 +30,9 @@ confirm-close-surface = false
 # Left Option is Alt, right Option types special characters.
 macos-option-as-alt = left
 
+# Cmd+V pastes text. With an image in the clipboard Claude Code gets the key (claude/keybindings.json).
+keybind = performable:cmd+v=paste_from_clipboard
+
 # --- Colors: Spacemacs, from kitty/current-theme.conf ---
 foreground = #bfbfbf
 background = #282a2e

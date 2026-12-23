@@ -30,19 +30,21 @@ dotfiles_macos/
 ├── kitty/                      # ~/.config/kitty
 │   ├── kitty.conf
 │   ├── current-theme.conf
+│   ├── paste.py                # Cmd+V for text and images
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
 ├── ghostty/                    # ~/.config/ghostty
 │   ├── config.ghostty
 │   ├── Ghostty.icns            # App icon
 │   └── icon/                   # Icon source and variants
+├── claude/                     # ~/.claude/keybindings.json
 ├── zsh/                        # ~/.zshrc and ~/.zprofile
 ├── starship/                   # ~/.config/starship.toml
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
 ├── demo/                       # Logistic map: CPU and GPU code, data, figure, note
 ├── wallpaper/                  # Desktop wallpaper
-├── utils/                      # screenshot.py takes the pictures of this page and of purrtex
+├── utils/                      # Scripts for the screenshots and the link previews
 └── screenshot/
 ```
 
@@ -91,6 +93,10 @@ purrtex demo/logistic.md    a Markdown file
 ```
 
 In `zsh/.zshrc`, `claude` is an alias for `purrtex claude`; `command claude` starts Claude Code without it. <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply of a Claude Code session that was started without `purrtex`.
+
+## Images in Claude Code
+
+A terminal pastes only text, so Claude Code normally needs <kbd>Ctrl</kbd>+<kbd>V</kbd> for an image. Here <kbd>Cmd</kbd>+<kbd>V</kbd> does both: if the clipboard has no text, Kitty (`kitty/paste.py`) and Ghostty pass the key on, and Claude Code attaches the image. Claude Code reads `claude/keybindings.json` for this.
 
 ## Demo
 
