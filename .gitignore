@@ -11,4 +11,13 @@ demo/bifurcation_metal.*
 
 # LaTeX
 demo/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
 *.synctex.gz
+*.toc
+*Notes.bib
