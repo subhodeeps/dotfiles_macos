@@ -137,7 +137,8 @@
         {
             "type": "battery",
             "key": " Battery  ",
-            "keyColor": "cyan"
+            "keyColor": "cyan",
+            "format": "{capacity}{?time-formatted} ({time-formatted} remaining){?}"
         },
         {
             "type": "custom",

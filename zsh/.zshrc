@@ -1,5 +1,8 @@
 # ~/.zshrc — macOS (MBP M5 / MBA M1). Linked from ~/dotfiles_macos/zsh/.zshrc
 
+# The folder as the title at once; until a program sets one, Ghostty shows a ghost.
+[[ $TERM == xterm-ghostty ]] && print -Pn "\e]2;%~\a"
+
 # --- PATH ---
 typeset -U path fpath   # no duplicates
 typeset +x FPATH        # keep it out of child shells (see .zprofile)
@@ -8,7 +11,8 @@ path=("$HOME/.local/bin" "$HOME/.juliaup/bin" $path)
 export PATH
 
 # --- Greeting: starts first and draws while the rest of this file loads ---
-[[ -t 1 ]] && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null)
+# Its widest line needs 85 columns, so a narrow split starts without it.
+[[ -t 1 ]] && (( COLUMNS >= 85 )) && exec {_greeting}< <(fastfetch </dev/null >$TTY 2>/dev/null)
 
 # --- Oh My Zsh ---
 export ZSH="$HOME/.oh-my-zsh"
@@ -102,6 +106,8 @@ fuck() { unfunction fuck; eval "$(thefuck --alias)"; fuck "$@"; }
 
 # --- LaTeX: in Claude Code, and at the prompt (type $E = mc^2$ and press Enter) ---
 (( $+commands[purrtex] )) && alias claude='purrtex claude'
+# book FILE: a PDF or EPUB file in bookokrat, in Ghostty in a split on the right (Kitty has Cmd+Shift+O for that)
+book() { [[ $TERM_PROGRAM == ghostty ]] && ~/.config/ghostty/book ${1:A} || bookokrat --zen-mode $1 }
 [[ -r ~/Documents/purrtex/purrtex.zsh ]] && source ~/Documents/purrtex/purrtex.zsh
 
 # --- Per-machine overrides (git-ignored) ---
