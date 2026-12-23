@@ -1,0 +1,51 @@
+# Ghostty config (macOS), with the look and behavior of kitty/kitty.conf.
+
+# --- Fonts ---
+font-family = JetBrainsMonoNL Nerd Font Mono
+font-style-bold = SemiBold
+font-style-bold-italic = SemiBold Italic
+font-size = 14
+
+# --- Window ---
+background-opacity = 0.80
+background-blur = 20
+window-padding-x = 10
+window-padding-y = 10
+macos-titlebar-style = transparent
+macos-titlebar-proxy-icon = hidden
+unfocused-split-opacity = 0.5
+split-divider-color = #444444
+
+# --- Cursor ---
+cursor-style = underline
+cursor-color = #cccccc
+cursor-text = #111111
+
+# --- Behavior ---
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
+confirm-close-surface = false
+# Left Option is Alt, right Option types special characters.
+macos-option-as-alt = left
+
+# --- Colors: Spacemacs, from kitty/current-theme.conf ---
+foreground = #bfbfbf
+background = #282a2e
+selection-foreground = #000000
+selection-background = #5c4c79
+palette = 0=#292b2d
+palette = 1=#ce527a
+palette = 2=#2d9474
+palette = 3=#bfa325
+palette = 4=#4e97d6
+palette = 5=#bb6dc3
+palette = 6=#299ba2
+palette = 7=#e4e4e4
+palette = 8=#68717b
+palette = 9=#ce527a
+palette = 10=#84d82f
+palette = 11=#edad0d
+palette = 12=#4c91cc
+palette = 13=#bb6dc3
+palette = 14=#299ba2
+palette = 15=#f2f2f2

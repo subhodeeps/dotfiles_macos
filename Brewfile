@@ -18,3 +18,4 @@ brew "rust"       # builds purrtex
 cask "font-jetbrains-mono-nerd-font"
 # Skipped when kitty was installed from its website, since Homebrew refuses to overwrite it.
 cask "kitty" unless File.exist?("/Applications/kitty.app") && !Dir.exist?("/opt/homebrew/Caskroom/kitty")
+cask "ghostty"

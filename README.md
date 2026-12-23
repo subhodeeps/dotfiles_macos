@@ -4,11 +4,11 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 
 ![Kitty with fastfetch, lsd, a plot, bat, a Julia program on the CPU and the GPU, and mactop](screenshot/screenshot.png)
 
-![Claude Code, a Markdown note and the zsh prompt with typeset formulas](screenshot/latex.png)
+![Typeset formulas in three Kitty windows and one Ghostty window (top right)](screenshot/latex.png)
 
 ## Components
 
-* Terminal: [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon)
+* Terminal: [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon), and [Ghostty](https://ghostty.org) with the same font, colors and window settings
 * Font: [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com/)
 * Shell: [Zsh](https://www.zsh.org/) (plugins from [Oh My Zsh](https://ohmyz.sh/))
 * Prompt: [Starship](https://starship.rs/)
@@ -30,13 +30,14 @@ dotfiles_macos/
 │   ├── current-theme.conf
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
+├── ghostty/                    # ~/.config/ghostty
 ├── zsh/                        # ~/.zshrc and ~/.zprofile
 ├── starship/                   # ~/.config/starship.toml
 ├── fastfetch/                  # ~/.config/fastfetch
 ├── mactop/                     # ~/.mactop/config.json
 ├── demo/                       # Logistic map: CPU and GPU code, data, figure, note
 ├── wallpaper/                  # Desktop wallpaper
-├── utils/                      # screenshot.py takes the pictures of this page
+├── utils/                      # screenshot.py takes the pictures of this page and of purrtex
 └── screenshot/
 ```
 
@@ -76,7 +77,7 @@ These files are optional and ignored by git:
 
 ## LaTeX in the terminal
 
-[`purrtex`](https://github.com/subhodeeps/purrtex) draws LaTeX in Kitty: in the replies of Claude Code, in Markdown files and at the prompt. It does not need LaTeX. `install.sh` builds it with Rust.
+[`purrtex`](https://github.com/subhodeeps/purrtex) draws LaTeX in Kitty and Ghostty: in the replies of Claude Code, in Markdown files and at the prompt. It does not need LaTeX. `install.sh` builds it with Rust. Its [screenshots](https://github.com/subhodeeps/purrtex/tree/main/screenshots) show each terminal alone and both side by side.
 
 ```
 claude                      draws the formulas in the conversation

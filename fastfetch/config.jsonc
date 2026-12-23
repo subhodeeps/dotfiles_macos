@@ -130,7 +130,9 @@
         {
             "type": "disk",
             "key": " Disk     ",
-            "keyColor": "cyan"
+            "keyColor": "cyan",
+            "format": "{size-used} / {size-total} ({size-percentage})",
+            "hideFS": "hfs"
         },
         {
             "type": "battery",

@@ -17,6 +17,9 @@ link() {  # link <repo-path> <target>
 # Kitty
 link kitty "$HOME/.config/kitty"
 
+# Ghostty
+link ghostty "$HOME/.config/ghostty"
+
 # Oh My Zsh + custom plugins
 [ -d "$HOME/.oh-my-zsh" ] || RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ZC="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins"
