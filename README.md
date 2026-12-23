@@ -22,7 +22,7 @@ This repository contains the configuration files for the terminal on my two Appl
 * Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
 * Packages: [Homebrew](https://brew.sh/) (`Brewfile`)
 
-The keyboard shortcuts, including those that open and close splits, are listed in [SHORTCUTS.md](SHORTCUTS.md).
+The keyboard shortcuts, including those that open and close splits, are listed for [Kitty](kitty/SHORTCUTS.md) and for [Ghostty](ghostty/SHORTCUTS.md).
 
 ## Repository layout
 
@@ -30,17 +30,20 @@ The keyboard shortcuts, including those that open and close splits, are listed i
 dotfiles_macos/
 ├── Brewfile                    # Packages, font and apps
 ├── install.sh                  # Links the configs into place
-├── SHORTCUTS.md                # Keys of Kitty, bookokrat and btop
 ├── kitty/                      # ~/.config/kitty
 │   ├── kitty.conf
 │   ├── current-theme.conf
 │   ├── paste.py                # Cmd+V for text and images
 │   ├── book.py                 # Cmd+Shift+O for PDF and EPUB files
 │   ├── to_source.py            # From the PDF to the LaTeX source
+│   ├── SHORTCUTS.md            # Keys in Kitty
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
 ├── ghostty/                    # ~/.config/ghostty
 │   ├── config.ghostty
+│   ├── book                    # The command book: a PDF or EPUB file in a split
+│   ├── to_source.py            # From the PDF to the LaTeX source
+│   ├── SHORTCUTS.md            # Keys in Ghostty
 │   ├── Ghostty.icns            # App icon
 │   └── icon/                   # Icon source and variants
 ├── claude/                     # ~/.claude/keybindings.json
@@ -126,11 +129,11 @@ kitten icat demo/bifurcation.png
 bookokrat demo/ringdown.pdf
 ```
 
-In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or a letter on each PDF and EPUB file whose name is on the screen, and typing it opens the file in a split on the right. This works in a Claude Code conversation as well. A name with spaces is found only if it is between quotes, and a relative path is taken from the folder of the program in the window.
+In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or a letter on each PDF and EPUB file whose name is on the screen, and typing it opens the file in a split on the right. This works in a Claude Code conversation as well. A name with spaces is found only if it is between quotes, and a relative path is taken from the folder of the program in the window. In Ghostty, the command `book FILE` opens the file in such a split.
 
 The themes are listed with <kbd>Space</kbd> <kbd>T</kbd>. Besides Spacemacs, `bookokrat/config.yaml` contains the six themes of [zotero-reader](https://github.com/subhodeeps/zotero-reader), namely Mist, Dracula, Dark, Black, Snow and Sepia. Since bookokrat paints its own background, its split is solid while the other splits are translucent. To make it translucent too, set `transparent_background: true`.
 
-![A LaTeX source in micro, its build and the PDF in bookokrat with the theme Snow, in three Kitty splits](demo/latex_snow.png)
+![A LaTeX source in micro, its build and the PDF in bookokrat with the theme Snow, in three Kitty splits](demo/latex_kitty_snow.png)
 
 The picture shows a LaTeX source in micro, its build, and the PDF in the theme Snow. With SyncTeX one can go from a line of the source to its place on the page and back. The setup is explained in [demo/latex.md](demo/latex.md), which also has a picture in the Spacemacs theme.
 

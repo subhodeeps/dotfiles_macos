@@ -1,8 +1,8 @@
-# Shortcuts
+# Shortcuts in Kitty
 
-The keys of the programs in this repository on macOS. "Own" marks a key that is set here; the others are the defaults of the program.
+The keys of Kitty, and of the programs in it, on macOS. Those of Ghostty are in [ghostty/SHORTCUTS.md](../ghostty/SHORTCUTS.md). "Own" marks a key that is set here; the others are the defaults of the program.
 
-## Kitty: splits, tabs, windows
+## Splits, tabs, windows
 
 A split is one of several terminals inside a tab.
 
@@ -25,7 +25,7 @@ A split is one of several terminals inside a tab.
 
 Kitty asks before Cmd+W, Shift+Cmd+W or Cmd+Q ends a running program. Shift+Cmd+D does not ask.
 
-## Kitty: text and tools
+## Text and tools
 
 | Key | Action |
 |---|---|
@@ -59,7 +59,7 @@ Kitty asks before Cmd+W, Shift+Cmd+W or Cmd+Q ends a running program. Shift+Cmd+
 
 ## LaTeX
 
-[demo/latex.md](demo/latex.md) explains the setup.
+[demo/latex.md](../demo/latex.md) explains the setup.
 
 | Where | Key | Action |
 |---|---|---|

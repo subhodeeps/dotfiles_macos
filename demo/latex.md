@@ -1,8 +1,8 @@
-# Writing LaTeX in Kitty
+# Writing LaTeX in Kitty and Ghostty
 
-![micro, the build and the PDF in one Kitty window](latex_spacemacs.png)
+![micro, the build and the PDF in one Kitty window](latex_kitty_spacemacs.png)
 
-I write LaTeX in one Kitty tab with three splits. The source is open in [micro](https://micro-editor.github.io/), the build runs below it, and the PDF is shown in [bookokrat](https://github.com/bugzmanov/bookokrat) on the right. Each time the source is saved the PDF is built again, and with SyncTeX one can go from a line of the source to its place on the page and back.
+I write LaTeX in one tab with three splits. The source is open in [micro](https://micro-editor.github.io/), the build runs below it, and the PDF is shown in [bookokrat](https://github.com/bugzmanov/bookokrat) on the right. Each time the source is saved the PDF is built again, and with SyncTeX one can go from a line of the source to its place on the page and back.
 
 As an example we use `ringdown.tex`, an eight-page note in REVTeX on the photon sphere and the ringdown of a black hole.
 
@@ -27,6 +27,8 @@ As an example we use `ringdown.tex`, an eight-page note in REVTeX on the photon 
 
 4. Press Cmd+1 again and write. Ctrl+S saves, and the new page appears about two seconds later.
 
+The steps are written for Kitty. In Ghostty the PDF is opened with `book ringdown.pdf` at the prompt instead of Shift+Cmd+O, Shift+Cmd+D opens a split below, and Option+Cmd with an arrow key goes to another split. The first time bookokrat or `book` controls Ghostty, macOS may ask for permission.
+
 ## Between source and PDF
 
 | Where | Key | Action |
@@ -37,7 +39,7 @@ As an example we use `ringdown.tex`, an eight-page note in REVTeX on the photon 
 
 To go from the PDF to the source, micro must be in the same tab with the file open. This does not work for a document of several files, because micro goes to the line number in the file that it shows.
 
-Option+J is defined in `micro/init.lua` and `micro/bindings.json`. The other direction is handled by `kitty/to_source.py`, which bookokrat calls through the setting `synctex_editor` in `bookokrat/config.yaml`.
+Option+J is defined in `micro/init.lua` and `micro/bindings.json`. The other direction is handled by `to_source.py`, which exists once in `kitty/` and once in `ghostty/`. bookokrat calls the one for its terminal through the setting `synctex_editor` in `bookokrat/config.yaml`.
 
 ## The build script
 
@@ -58,14 +60,14 @@ The figures are PDF files in `plots/`, drawn in the style [amore](https://github
 
 ## End
 
-Q closes bookokrat, Ctrl+Q closes micro, and Ctrl+C stops the build. Shift+Cmd+D closes a split, and Cmd+W closes the tab with all of them. The other keys are listed in [SHORTCUTS.md](../SHORTCUTS.md).
+Q closes bookokrat, Ctrl+Q closes micro, and Ctrl+C stops the build. In Kitty, Shift+Cmd+D closes a split and Cmd+W the tab with all of them. In Ghostty, Cmd+W closes a split and Option+Cmd+W the tab. The other keys are listed for [Kitty](../kitty/SHORTCUTS.md) and for [Ghostty](../ghostty/SHORTCUTS.md).
 
 ## Themes
 
 Space T in bookokrat changes the theme. The PDF has a solid background, while the other splits are translucent. To see through the PDF too, set `transparent_background: true` in `bookokrat/config.yaml` and start bookokrat again. This suits only the dark themes.
 
-The same window with the light theme Snow looks as follows.
+The following picture shows the light theme Snow, in Ghostty.
 
-![The same window with the PDF in the theme Snow](latex_snow.png)
+![micro, the build and the PDF in the theme Snow in one Ghostty window](latex_ghostty_snow.png)
 
 Both pictures are taken with `utils/screenshot-latex.py`.
