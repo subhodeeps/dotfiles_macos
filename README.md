@@ -8,8 +8,8 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 
 ## Components
 
-* Terminal: [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon), and [Ghostty](https://ghostty.org) with the same font, colors and window settings
-* Font: [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com/)
+* Terminal: [Kitty](https://sw.kovidgoyal.net/kitty/) (Spacemacs theme, custom icon), and [Ghostty](https://ghostty.org) with the same font, colors and window settings and an icon of the same kind
+* Font: [JetBrainsMonoNL Nerd Font Mono](https://www.nerdfonts.com/)
 * Shell: [Zsh](https://www.zsh.org/) (plugins from [Oh My Zsh](https://ohmyz.sh/))
 * Prompt: [Starship](https://starship.rs/)
 * System information: [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
@@ -31,6 +31,9 @@ dotfiles_macos/
 │   ├── kitty.app.icns          # App icon
 │   └── icon/                   # Icon source and variants
 ├── ghostty/                    # ~/.config/ghostty
+│   ├── config.ghostty
+│   ├── Ghostty.icns            # App icon
+│   └── icon/                   # Icon source and variants
 ├── zsh/                        # ~/.zshrc and ~/.zprofile
 ├── starship/                   # ~/.config/starship.toml
 ├── fastfetch/                  # ~/.config/fastfetch
@@ -105,7 +108,9 @@ kitten icat demo/bifurcation.png
 pdftocairo -png -singlefile -r 150 -f 3 paper.pdf - | kitten icat     # page 3
 ```
 
-## Kitty icon
+## Icons
+
+### Kitty
 
 <p align="center"><img src="kitty/icon/strip.png" width="480" alt="The Kitty icon in use and its three variants"></p>
 
@@ -117,13 +122,21 @@ killall Finder                                                 # Applications fo
 killall "Siri AI"                                              # Search (macOS 27)
 ```
 
+### Ghostty
+
+<p align="center"><img src="ghostty/icon/strip.png" width="480" alt="The Ghostty icon in use and its three variants"></p>
+
+Ghostty applies `ghostty/Ghostty.icns` when it starts, also to the app in the Finder. To use another icon, copy it from `ghostty/icon/variants/` over `ghostty/Ghostty.icns` and restart Ghostty. `swift icons.swift` in `ghostty/icon/` draws all of them.
+
+The icon of `purrtex` is in [its repository](https://github.com/subhodeeps/purrtex/tree/main/icon).
+
 ## Credits
 
-* The colors of Kitty are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
+* The colors of Kitty and Ghostty are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
 * The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
 * The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
 * The projects that `purrtex` learned from are listed in its [README](https://github.com/subhodeeps/purrtex#related-projects).
 
-The programs, plugins and fonts named above belong to their authors and keep their own licenses. This repository contains only their configuration. The icon is not the official icon of Kitty.
+The programs, plugins and fonts named above belong to their authors and keep their own licenses. This repository contains only their configuration. The icons are not the official icons of Kitty and Ghostty.
 
 The author used Generative AI in setting up and organizing this repository. The configurations are written for two particular Macs and come without any warranty, so read `install.sh` before you run it.

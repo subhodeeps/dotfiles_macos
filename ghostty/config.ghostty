@@ -13,6 +13,8 @@ window-padding-x = 10
 window-padding-y = 10
 macos-titlebar-style = transparent
 macos-titlebar-proxy-icon = hidden
+macos-icon = custom
+# The file is Ghostty.icns in this folder, the default of macos-custom-icon.
 unfocused-split-opacity = 0.5
 split-divider-color = #444444
 
