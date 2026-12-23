@@ -2,6 +2,8 @@
 
 # The folder as the title at once; until a program sets one, Ghostty shows a ghost.
 [[ $TERM == xterm-ghostty ]] && print -Pn "\e]2;%~\a"
+# Ghostty has no title bar: the title in the frame of a split
+[[ $TERM == xterm-ghostty && -r ~/.config/ghostty/title.zsh ]] && source ~/.config/ghostty/title.zsh
 
 # --- PATH ---
 typeset -U path fpath   # no duplicates

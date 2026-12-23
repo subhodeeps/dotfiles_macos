@@ -10,9 +10,12 @@ font-size = 14
 background-opacity = 0.80
 background-blur = 20
 window-padding-x = 10
-window-padding-y = 10
-macos-titlebar-style = transparent
-macos-titlebar-proxy-icon = hidden
+window-padding-y = 30,10
+# Without the title bar the border goes around the whole window. The shader draws it, and the title that title.zsh sends.
+# Ghostty then has no tabs: Cmd+T opens a window. With "transparent" the title bar and the tabs are back.
+macos-titlebar-style = hidden
+custom-shader = frame.glsl
+custom-shader-animation = false
 macos-icon = custom
 # The file is Ghostty.icns in this folder, the default of macos-custom-icon.
 unfocused-split-opacity = 0.5

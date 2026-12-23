@@ -2,28 +2,25 @@
 
 The keys of Ghostty, and of the programs in it, on macOS. Those of Kitty are in [kitty/SHORTCUTS.md](../kitty/SHORTCUTS.md). "Own" marks a key or command that is set here; the others are the defaults of the program.
 
-## Splits, tabs, windows
+## Splits and windows
 
-A split is one of several terminals inside a tab.
+A split is one of several terminals inside a window.
 
 | Key | Action |
 |---|---|
 | Cmd+D | open a split on the right |
 | Shift+Cmd+D | open a split below (in Kitty this key closes a split) |
-| Cmd+W | close the split, and the tab with its last split |
+| Cmd+W | close the split, and the window with its last split |
 | Ctrl+D, or `exit` | end the shell, which also closes its split |
 | Cmd+] and Cmd+[ | next and previous split |
 | Option+Cmd+arrow | go to the split in this direction |
 | Shift+Cmd+Enter | show only this split, or all of them again |
-| Cmd+T | new tab |
-| Cmd+1 to Cmd+8 | go to tab 1 to 8; Cmd+9 goes to the last one |
-| Shift+Cmd+] and Shift+Cmd+[ | next and previous tab |
-| Option+Cmd+W | close the tab with all its splits |
-| Cmd+N | new window |
-| Shift+Cmd+W | close the window with all its tabs |
+| Cmd+N or Cmd+T | new window |
+| Shift+Cmd+W | close the window with all its splits |
+| Cmd+M | minimize the window |
 | Cmd+Q | quit Ghostty: everything closes |
 
-Ghostty does not ask before it closes a running program (`confirm-close-surface` in `config.ghostty`).
+Ghostty has no tabs here, because its title bar is hidden (`macos-titlebar-style` in `config.ghostty`). The title of each split is drawn by `frame.glsl`. Ghostty does not ask before it closes a running program (`confirm-close-surface` in `config.ghostty`).
 
 ## Text and tools
 
