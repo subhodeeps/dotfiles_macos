@@ -1,6 +1,6 @@
 # Demo files
 
-Two notes to try the terminal setup with.
+This folder contains two notes that can be used to try the terminal setup.
 
 | File | Content |
 |---|---|

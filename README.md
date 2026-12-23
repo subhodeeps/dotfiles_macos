@@ -2,7 +2,7 @@
 
 <img src="kitty/icon/header.png" align="left" width="84" alt="The Kitty icon: a cat winking with a terminal prompt">
 
-Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1. Kitty and Ghostty have the same font, colors and window settings. The shell is zsh with the Starship prompt, and `purrtex` draws LaTeX in both terminals.
+This repository contains the configuration files for the terminal on my two Apple Silicon Macs, a MacBook Pro M5 and a MacBook Air M1. I use Kitty and Ghostty with the same font, colors and window settings, and zsh with the Starship prompt. Both terminals can also display LaTeX, which is drawn by `purrtex`.
 
 ![Kitty with fastfetch, lsd, a plot of quasinormal modes, bat, Julia and mactop](screenshot/leaver.png)
 
@@ -22,7 +22,7 @@ Configuration files for the terminal on two Apple Silicon Macs, a MacBook Pro M5
 * Command line: [lsd](https://github.com/lsd-rs/lsd), [bat](https://github.com/sharkdp/bat), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf), [thefuck](https://github.com/nvbn/thefuck)
 * Packages: [Homebrew](https://brew.sh/) (`Brewfile`)
 
-[SHORTCUTS.md](SHORTCUTS.md) lists the keys, also those that open and close splits.
+The keyboard shortcuts, including those that open and close splits, are listed in [SHORTCUTS.md](SHORTCUTS.md).
 
 ## Repository layout
 
@@ -67,11 +67,11 @@ brew bundle
 ./install.sh
 ```
 
-`install.sh` installs Oh My Zsh and its plugins if they are missing, then links each config. An existing file is renamed to `<name>.bak.<timestamp>`.
+`install.sh` installs Oh My Zsh and its plugins if they are missing, and then links each config. If a file already exists in its place, it is renamed to `<name>.bak.<timestamp>`.
 
 ## Management
 
-The configs are symlinks into this repository, so git tracks every edit.
+Since the configs are symlinks into this repository, git tracks every edit.
 
 ```bash
 # Review what changed (check for tokens or passwords before pushing)
@@ -93,7 +93,7 @@ These files are optional and ignored by git:
 
 ## LaTeX in the terminal
 
-[`purrtex`](https://github.com/subhodeeps/purrtex) draws LaTeX in Kitty and Ghostty: in the replies of Claude Code, in Markdown files and at the prompt. It does not need LaTeX. `install.sh` builds it with Rust. Its [screenshots](https://github.com/subhodeeps/purrtex/tree/main/screenshots) show each terminal alone and both side by side.
+[`purrtex`](https://github.com/subhodeeps/purrtex) draws LaTeX in Kitty and Ghostty, in the replies of Claude Code as well as in Markdown files and at the prompt. It works without a LaTeX installation, and `install.sh` builds it with Rust. The [screenshots](https://github.com/subhodeeps/purrtex/tree/main/screenshots) in its repository show each terminal alone and both side by side.
 
 ```
 claude                      draws the formulas in the conversation
@@ -101,15 +101,15 @@ $E = mc^2$                  typed at the prompt
 purrtex demo/logistic.md    a Markdown file
 ```
 
-In `zsh/.zshrc`, `claude` is an alias for `purrtex claude`; `command claude` starts Claude Code without it. <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply of a Claude Code session that was started without `purrtex`.
+In `zsh/.zshrc`, `claude` is an alias for `purrtex claude`, and `command claude` starts Claude Code without it. If a session was started without `purrtex`, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> still shows its last reply with the formulas drawn.
 
 ## Images in Claude Code
 
-A terminal pastes only text, so Claude Code normally needs <kbd>Ctrl</kbd>+<kbd>V</kbd> for an image. Here <kbd>Cmd</kbd>+<kbd>V</kbd> does both: if the clipboard has no text, Kitty (`kitty/paste.py`) and Ghostty pass the key on, and Claude Code attaches the image. Claude Code reads `claude/keybindings.json` for this.
+Since a terminal pastes only text, Claude Code normally needs <kbd>Ctrl</kbd>+<kbd>V</kbd> for an image. In this setup <kbd>Cmd</kbd>+<kbd>V</kbd> works for both. If the clipboard has no text, Kitty (`kitty/paste.py`) and Ghostty pass the key on to Claude Code, which then attaches the image. The key is defined in `claude/keybindings.json`.
 
 ## Demo
 
-[`demo/`](demo/README.md) has two notes to try the setup with: a Markdown [note](demo/logistic.md) on the logistic map, and an eight-page LaTeX note on the photon sphere and the ringdown of a black hole, with its figures, references and build script. The code for the bifurcation diagram, on the CPU and on the GPU, is in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
+The folder [`demo/`](demo/README.md) contains two notes that can be used to try the setup. The first is a Markdown [note](demo/logistic.md) on the logistic map, and the second is an eight-page LaTeX note on the photon sphere and the ringdown of a black hole, which comes with its figures, references and build script. The bifurcation diagram of the logistic map can be computed on the CPU or on the GPU with the code in [compy_phys_julia](https://github.com/subhodeeps/compy_phys_julia).
 
 ```bash
 purrtex demo/logistic.md
@@ -120,21 +120,21 @@ kitten icat demo/bifurcation.png
 
 ## PDF and EPUB files
 
-[bookokrat](https://github.com/bugzmanov/bookokrat) shows PDF and EPUB files in Kitty and Ghostty, with the pages in the colors of the terminal. <kbd>I</kbd> (with <kbd>Shift</kbd>) switches a PDF to its own colors, and <kbd>Q</kbd> quits.
+[bookokrat](https://github.com/bugzmanov/bookokrat) shows PDF and EPUB files in Kitty and Ghostty, with the pages in the colors of the terminal. Press <kbd>I</kbd> (with <kbd>Shift</kbd>) to see a PDF in its own colors, and <kbd>Q</kbd> to quit.
 
 ```bash
 bookokrat demo/ringdown.pdf
 ```
 
-In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or letter on each PDF and EPUB file named on the screen, also in a Claude Code conversation. Type it to open the file in a split on the right. A name with spaces is found only between quotes, and a relative path starts at the folder of the program in the window.
+In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> puts a number or a letter on each PDF and EPUB file whose name is on the screen, and typing it opens the file in a split on the right. This works in a Claude Code conversation as well. A name with spaces is found only if it is between quotes, and a relative path is taken from the folder of the program in the window.
 
-<kbd>Space</kbd> <kbd>T</kbd> lists the themes. Besides Spacemacs, `bookokrat/config.yaml` has the six of [zotero-reader](https://github.com/subhodeeps/zotero-reader): Mist, Dracula, Dark, Black, Snow and Sepia. bookokrat paints its own background, so its split is solid while the others stay translucent; `transparent_background: true` changes that.
+The themes are listed with <kbd>Space</kbd> <kbd>T</kbd>. Besides Spacemacs, `bookokrat/config.yaml` contains the six themes of [zotero-reader](https://github.com/subhodeeps/zotero-reader), namely Mist, Dracula, Dark, Black, Snow and Sepia. Since bookokrat paints its own background, its split is solid while the other splits are translucent. To make it translucent too, set `transparent_background: true`.
 
 ![A LaTeX source in micro, its build and the PDF in bookokrat with the theme Snow, in three Kitty splits](demo/latex_snow.png)
 
-The picture shows a LaTeX source in micro, its build, and the PDF in the theme Snow. SyncTeX leads from a line of the source to its place on the page and back. [demo/latex.md](demo/latex.md) explains the setup and has a picture in the Spacemacs theme.
+The picture shows a LaTeX source in micro, its build, and the PDF in the theme Snow. With SyncTeX one can go from a line of the source to its place on the page and back. The setup is explained in [demo/latex.md](demo/latex.md), which also has a picture in the Spacemacs theme.
 
-`kitten icat` shows pictures. It cannot read PDF files, so for a single page at the prompt convert it first with `pdftocairo` from Poppler:
+`kitten icat` shows pictures but cannot read PDF files. To see a single page of a PDF at the prompt, convert it first with `pdftocairo` from Poppler:
 
 ```bash
 pdftocairo -png -singlefile -r 150 -f 3 paper.pdf - | kitten icat     # page 3
@@ -146,7 +146,7 @@ pdftocairo -png -singlefile -r 150 -f 3 paper.pdf - | kitten icat     # page 3
 
 <p align="center"><img src="kitty/icon/strip.png" width="480" alt="The Kitty icon in use and its three variants"></p>
 
-Kitty applies `kitty/kitty.app.icns` when it starts. Quit it with <kbd>Cmd</kbd>+<kbd>Q</kbd> and reopen it once. If the old icon still shows, restart the app showing it:
+Kitty applies `kitty/kitty.app.icns` when it starts, so quit it once with <kbd>Cmd</kbd>+<kbd>Q</kbd> and open it again. If the old icon is still there, restart the app that shows it:
 
 ```bash
 rm /var/folders/*/*/*/com.apple.dock.iconcache; killall Dock   # Dock
@@ -158,7 +158,7 @@ killall "Siri AI"                                              # Search (macOS 2
 
 <p align="center"><img src="ghostty/icon/strip.png" width="480" alt="The Ghostty icon in use and its three variants"></p>
 
-Ghostty applies `ghostty/Ghostty.icns` when it starts, also to the app in the Finder. To use another icon, copy it from `ghostty/icon/variants/` over `ghostty/Ghostty.icns` and restart Ghostty. `swift icons.swift` in `ghostty/icon/` draws all of them.
+Ghostty applies `ghostty/Ghostty.icns` when it starts, and the icon also changes in the Finder. To use another icon, copy it from `ghostty/icon/variants/` over `ghostty/Ghostty.icns` and restart Ghostty. All of them are drawn by `swift icons.swift` in `ghostty/icon/`.
 
 The icon of `purrtex` is in [its repository](https://github.com/subhodeeps/purrtex/tree/main/icon).
 

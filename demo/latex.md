@@ -2,9 +2,9 @@
 
 ![micro, the build and the PDF in one Kitty window](latex_spacemacs.png)
 
-One Kitty tab has three splits: the source in [micro](https://micro-editor.github.io/), the build below it, and the PDF in [bookokrat](https://github.com/bugzmanov/bookokrat) on the right. Saving the source rebuilds the PDF, and SyncTeX connects a line of the source with its place on the page.
+I write LaTeX in one Kitty tab with three splits. The source is open in [micro](https://micro-editor.github.io/), the build runs below it, and the PDF is shown in [bookokrat](https://github.com/bugzmanov/bookokrat) on the right. Each time the source is saved the PDF is built again, and with SyncTeX one can go from a line of the source to its place on the page and back.
 
-The example is a seven-page note on the photon sphere and the ringdown of a black hole, `ringdown.tex`, in REVTeX.
+As an example we use `ringdown.tex`, an eight-page note in REVTeX on the photon sphere and the ringdown of a black hole.
 
 ## Start
 
@@ -15,7 +15,7 @@ The example is a seven-page note on the photon sphere and the ringdown of a blac
    ./build.sh --bib
    ```
 
-2. The last line of the build names the PDF. Press Shift+Cmd+O and type the letter or number on that name: bookokrat opens in a split on the right. Press Space W there, so that it reloads the PDF when it changes.
+2. The last line of the build names the PDF. Press Shift+Cmd+O and type the letter or number on that name, which opens bookokrat in a split on the right. Press Space W there, so that it reloads the PDF when it changes.
 
    If you type `bookokrat ringdown.pdf` in a split of your own instead, the padding of Kitty stays around the page as a translucent frame.
 
@@ -35,9 +35,9 @@ The example is a seven-page note on the photon sphere and the ringdown of a blac
 | bookokrat | Ctrl+click, or a right click | go to this place in the source |
 | bookokrat | N, then G D | the same from the keyboard; Esc leaves this mode |
 
-For the way back, micro must be in the same tab with the file open. A document of several files is not handled: micro goes to the line number in the file that it shows.
+To go from the PDF to the source, micro must be in the same tab with the file open. This does not work for a document of several files, because micro goes to the line number in the file that it shows.
 
-The parts are `micro/init.lua` and `micro/bindings.json` for Option+J, and `kitty/to_source.py` for the way back, which `synctex_editor` in `bookokrat/config.yaml` calls.
+Option+J is defined in `micro/init.lua` and `micro/bindings.json`. The other direction is handled by `kitty/to_source.py`, which bookokrat calls through the setting `synctex_editor` in `bookokrat/config.yaml`.
 
 ## The build script
 
@@ -48,24 +48,24 @@ The parts are `micro/init.lua` and `micro/bindings.json` for Option+J, and `kitt
 | `./build.sh --watch` | build at each save, until Ctrl+C |
 | `./build.sh --clean` | delete the files of earlier builds first |
 
-It runs `latexmk` and keeps the auxiliary files in `build/`.
+The script runs `latexmk` and keeps the auxiliary files in `build/`.
 
-`references.bib` comes from [INSPIRE](https://inspirehep.net). To cite another paper, add its arXiv number or DOI to the list in `build.sh`, run `./build.sh --bib`, and use the key that it prints, such as `\cite{Cardoso:2008bp}`. An entry that INSPIRE does not have, here Darwin's paper of 1959, is written out at the end of the list.
+The entries of `references.bib` come from [INSPIRE](https://inspirehep.net). To cite another paper, add its arXiv number or DOI to the list in `build.sh`, run `./build.sh --bib`, and use the key that it prints, such as `\cite{Cardoso:2008bp}`. An entry that INSPIRE does not have, here Darwin's paper of 1959, is written out at the end of the list.
 
 ## Figures
 
-The PDF files in `plots/` are in the style [amore](https://github.com/subhodeeps/amore.mplstyle). `\graphicspath` in the preamble names this folder.
+The figures are PDF files in `plots/`, drawn in the style [amore](https://github.com/subhodeeps/amore.mplstyle). LaTeX finds them there because the preamble sets `\graphicspath` to this folder.
 
 ## End
 
-Q closes bookokrat, Ctrl+Q closes micro, and Ctrl+C stops the build. Shift+Cmd+D closes a split, and Cmd+W closes the tab with all of them. [SHORTCUTS.md](../SHORTCUTS.md) has the other keys.
+Q closes bookokrat, Ctrl+Q closes micro, and Ctrl+C stops the build. Shift+Cmd+D closes a split, and Cmd+W closes the tab with all of them. The other keys are listed in [SHORTCUTS.md](../SHORTCUTS.md).
 
 ## Themes
 
-Space T in bookokrat changes the theme. The PDF has a solid background, while the other splits are translucent. To see through the PDF too, set `transparent_background: true` in `bookokrat/config.yaml` and start bookokrat again; this suits only the dark themes.
+Space T in bookokrat changes the theme. The PDF has a solid background, while the other splits are translucent. To see through the PDF too, set `transparent_background: true` in `bookokrat/config.yaml` and start bookokrat again. This suits only the dark themes.
 
-This is Snow:
+The same window with the light theme Snow looks as follows.
 
 ![The same window with the PDF in the theme Snow](latex_snow.png)
 
-`utils/screenshot-latex.py` takes both pictures.
+Both pictures are taken with `utils/screenshot-latex.py`.
