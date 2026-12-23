@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Show LaTeX and Markdown in Kitty, with typeset maths and pictures.
 
-    mdtex -e 'E = mc^2'  a formula
+    mdtex 'If $a = b$'   text with maths, in single quotes
+    mdtex -e 'E = mc^2'  a formula without dollar signs
     mdtex paper.tex      a LaTeX file: a whole document or just formulas
     mdtex note.md        a Markdown file (or stdin)
     mdtex --claude       Claude Code's last reply in this folder
@@ -86,7 +87,8 @@ def typeset(formulas, cols, cw, ch):
     for n, i in enumerate(ok, 1):
         s, display, _ = formulas[i]
         s = re.sub(r"\\(begin|end)\{(align|gather)\*?\}", r"\\\1{\2ed}", s)
-        s = re.sub(r"\\(begin|end)\{equation\*?\}|\\(label|tag)\{[^}]*\}", "", s).strip()
+        s = re.sub(r"\\(begin|end)\{equation\*?\}|\\label\{[^}]*\}", "", s).strip()
+        s = re.sub(r"\s*\\tag\{([^}]*)\}", r"\\qquad\\text{(\1)}", s)
         style = r"\displaystyle " if display else ""
         page.append(rf"\typeout{{FORMULA {i}}}\sbox\M{{${style}{s}$}}"
                     r"\typeout{SIZE \the\wd\M\space\the\ht\M\space\the\dp\M}"
@@ -216,6 +218,8 @@ def main():
         text = "\n\n".join(f"$${a.strip().strip('$')}$$" for a in args or [sys.stdin.read()])
     elif "--claude" in sys.argv:
         text = last_reply()
+    elif args and "$" in " ".join(args) and not Path(args[0]).exists():
+        text, base = " ".join(args), Path(".")
     elif args:
         try:
             text = Path(args[0]).read_text(encoding="utf-8")

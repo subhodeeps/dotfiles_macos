@@ -1,63 +1,77 @@
 # mdtex
 
-Shows LaTeX and Markdown in [Kitty](https://sw.kovidgoyal.net/kitty/), with typeset maths and pictures. One Python script, no packages to install.
+`mdtex` shows LaTeX and Markdown in [Kitty](https://sw.kovidgoyal.net/kitty/), with typeset math and pictures. It is one Python script and needs no Python packages.
 
-![mdtex in Kitty](../screenshot/latex.png)
+![Formulas and a Markdown note drawn by mdtex](../screenshot/latex.png)
 
 ## Usage
 
-```bash
-mdtex -e 'E = mc^2'         # a formula (use single quotes)
-mdtex -e 'a^2' 'b^2'        # several
-mdtex paper.tex             # a whole LaTeX document, or a file of formulas
-mdtex notes.md              # Markdown
-pbpaste | mdtex             # Markdown from the clipboard
-mdtex --claude              # Claude Code's last reply in this folder
+At the zsh prompt, type LaTeX between dollar signs and press Enter:
+
+```
+$E = mc^2$                                 inline style
+$$\int_0^\infty e^{-x^2}\,dx$$             display style
+mdtex The energy is $E = mc^2$             text with math
 ```
 
-`--wait` keeps the window open until a key is pressed.
+No quotes are needed. The line stays in the history as it was typed. Other commands, such as `echo $HOME`, are passed to zsh unchanged.
 
-In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> opens Claude Code's last reply over the current window. The shortcut is set in `kitty/kitty.conf`. Claude often writes maths as plain text in a terminal, so ask it to use LaTeX.
+Files and pipes work in any shell:
+
+```bash
+mdtex -e 'E = mc^2'         # a formula without dollar signs, in single quotes
+mdtex paper.tex             # a LaTeX document, or a file of formulas
+mdtex notes.md              # a Markdown file
+pbpaste | mdtex             # Markdown from the clipboard
+mdtex --claude              # the last reply of Claude Code in this folder
+```
+
+With `--wait`, `mdtex` waits for a key before it exits.
+
+In Kitty, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> shows the last reply of Claude Code over the current window. The shortcut is defined in `kitty/kitty.conf`. Claude Code often writes math as plain text, so ask it for LaTeX.
 
 ## Requirements
 
 * Kitty
-* Python 3.9 or newer (the one from Apple's Command Line Tools works)
+* Python 3.9 or later; the version in Apple's Command Line Tools works
 * `latex` and `dvipng`, from [MacTeX](https://www.tug.org/mactex/) or TeX Live
-* `bat`, for coloured code blocks (optional)
+* `bat`, optional, to color code blocks
 
-`install.sh` links the script to `~/.local/bin/mdtex`.
+`install.sh` links the script to `~/.local/bin/mdtex`, and `zsh/.zshrc` loads `mdtex.zsh`, which reads LaTeX at the prompt.
 
-## What it draws
+## Supported input
 
-* Maths: `$...$`, `$$...$$`, `\(...\)` and `\[...\]`, with `amsmath`, `amssymb` and `bm`
+* Math in `$...$`, `$$...$$`, `\(...\)` and `\[...\]`, with the packages `amsmath`, `amssymb` and `bm`. A `\tag` is printed after the equation.
 * Headings, bold, italic, links, lists, tables and code blocks
-* Local pictures on a line of their own: `![](figure.png)`
+* Local pictures on a line of their own, `![](figure.png)`
 
-A formula LaTeX cannot typeset is shown as its source. Prices such as $5 and maths inside code are left alone.
+If LaTeX cannot typeset a formula, `mdtex` prints its source. Prices such as $5 and dollar signs in code are not read as math.
 
-## How the maths is sized
+## Size of the math
 
-* **Size.** Maths is scaled until its lowercase letters are as tall as the text's, the rule [MathJax](https://docs.mathjax.org/en/v4.0/options/output/chtml.html) uses. JetBrains Mono's are 0.55 of the font size and Computer Modern's 0.43, so maths is set 1.28 times larger.
-* **Weight.** [MLModern](https://ctan.org/pkg/mlmodern), a sturdier Computer Modern, is used when installed. The original is thin on screens.
-* **Subscripts.** 80% and 60% of the full size, the values the [OpenType MATH table](https://learn.microsoft.com/en-us/typography/opentype/spec/math) suggests. TeX's own are 70% and 50%.
-* **Tall formulas.** Inline fractions keep their size and reach slightly into the lines around them. If they need more room, the line gets a blank row.
+Math is scaled until its lowercase letters are as tall as those of the text, as in [MathJax](https://docs.mathjax.org/en/v4.0/options/output/chtml.html). The x-height is 0.55 of the font size in JetBrains Mono and 0.43 in Computer Modern, so the scale is 1.28.
 
-The settings are at the top of the script. With another terminal font, change `FONT_LINE`, `FONT_ASCENT` and `FONT_XHEIGHT`. `INK` is the maths colour.
+Computer Modern has thin strokes on a screen. If [MLModern](https://ctan.org/pkg/mlmodern) is installed, `mdtex` uses it: the design is the same and the strokes are heavier.
 
-## How it works
+Subscripts are set at 80% of the full size and second-order subscripts at 60%, the values suggested for the [OpenType MATH table](https://learn.microsoft.com/en-us/typography/opentype/spec/math). The TeX defaults are 70% and 50%.
 
-LaTeX typesets every formula in one run, `dvipng` turns each into a transparent picture, and Kitty's [graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/) places it on the text's baseline. Main headings use Kitty's [text-sizing protocol](https://sw.kovidgoyal.net/kitty/text-sizing-protocol/).
+An inline fraction keeps its full size and may extend slightly into the lines above and below. If it needs more space, `mdtex` adds a blank row.
 
-LaTeX runs without shell access, and formulas that try to read or write files are not typeset.
+These values are set at the top of the script. For another terminal font, change `FONT_LINE`, `FONT_ASCENT` and `FONT_XHEIGHT`. The color of the math is `INK`.
 
-## Limits
+## Method
 
-* Formulas do not rescale when the window or font size changes. Run it again.
-* `.tex` documents go through `latex`, so they cannot include PDF or PNG figures.
+LaTeX typesets all formulas in one run, and `dvipng` converts each to a transparent picture. The [graphics protocol](https://sw.kovidgoyal.net/kitty/graphics-protocol/) of Kitty then places the picture on the baseline of the text. Main headings use the [text-sizing protocol](https://sw.kovidgoyal.net/kitty/text-sizing-protocol/).
 
-## Similar projects
+LaTeX runs without shell access. A formula with a command that reads or writes files is printed as source.
 
-* [latexrenderer](https://github.com/ArbitRandomUser/latexrenderer): the same idea inside Neovim
-* [glow with LaTeX](https://mil.ad/blog/2026/latex-in-markdown.html): a Markdown viewer that uses an online renderer
-* [TFormula](https://github.com/mikewang817/TFormula): draws formulas over a running command-line agent
+## Limitations
+
+* Formulas do not rescale when the font size changes. Run `mdtex` again.
+* A `.tex` document is compiled with `latex`, which cannot include PDF or PNG figures.
+
+## Related projects
+
+* [latexrenderer](https://github.com/ArbitRandomUser/latexrenderer) draws LaTeX in Neovim.
+* A [fork of glow](https://mil.ad/blog/2026/latex-in-markdown.html) draws displayed equations with an online renderer.
+* [TFormula](https://github.com/mikewang817/TFormula) draws formulas over the output of a command-line agent.
