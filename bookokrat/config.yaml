@@ -1,5 +1,5 @@
 version: 3
-theme: "Spacemacs"
+theme: "Snow"
 margin: 0
 transparent_background: false
 pdf_scale: 1
@@ -156,9 +156,9 @@ custom_themes:
     base02: "c5c9d0"
     base03: "6e7481"
     base04: "565c6a"
-    base05: "3b4252"
-    base06: "323846"
-    base07: "292e39"
+    base05: "1f232c"
+    base06: "181b22"
+    base07: "101217"
     base08: "a5404b"
     base09: "9a5030"
     base0A: "7d5d12"

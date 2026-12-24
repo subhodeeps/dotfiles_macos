@@ -172,7 +172,7 @@ The icon of `purrtex` is in [its repository](https://github.com/subhodeeps/purrt
 ## Credits
 
 * The colors of Kitty, Ghostty, `btop` and `bookokrat` are the Spacemacs theme from [kitty-themes](https://github.com/kovidgoyal/kitty-themes).
-* The background and text colors of the other `bookokrat` themes are from the [Zotero reader](https://github.com/zotero/reader) (Dark, Black, Snow, Sepia), from Zotero (Mist) and from [Dracula](https://draculatheme.com).
+* The background and text colors of the other `bookokrat` themes are from the [Zotero reader](https://github.com/zotero/reader) (Dark, Black, Snow, Sepia), from Zotero (Mist) and from [Dracula](https://draculatheme.com). The text of Snow is darker here than in the Zotero reader.
 * The Fastfetch configuration is adapted from a [post by Princess-Sunset-Shimmer](https://github.com/fastfetch-cli/fastfetch/pull/1025#issuecomment-2177566138).
 * The colors of `mactop` are its Dracula theme, after [Dracula](https://draculatheme.com).
 * The projects that `purrtex` learned from are listed in its [README](https://github.com/subhodeeps/purrtex#related-projects).
