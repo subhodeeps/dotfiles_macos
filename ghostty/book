@@ -15,7 +15,7 @@ on run argv
 		end tell
 		return
 	end if
-	set program to "~/.config/ghostty/title.zsh \"${0##*/}\"; /opt/homebrew/bin/bookokrat --zen-mode \"$0\"; ~/.config/ghostty/book --close $(tty)"
+	set program to "~/.config/ghostty/title.zsh \"${0##*/}\"; PATH=~/.local/bin:/opt/homebrew/bin:$PATH bookokrat --zen-mode \"$0\"; ~/.config/ghostty/book --close $(tty)"
 	tell application "Ghostty"
 		set options to new surface configuration
 		set command of options to "/bin/sh -c " & quoted form of program & " " & quoted form of (item 1 of argv)

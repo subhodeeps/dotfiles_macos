@@ -1,0 +1,61 @@
+diff --git a/src/pdf/worker.rs b/src/pdf/worker.rs
+index ba8ebf6..c9ca316 100644
+--- a/src/pdf/worker.rs
++++ b/src/pdf/worker.rs
+@@ -525,6 +525,12 @@ pub fn render_page(
+         Vec::new()
+     };
+ 
++    // `black` is the background and `white` the text of the theme.
++    let light_theme = themed_rendering && rgb_luma(params.black) > rgb_luma(params.white);
++    if light_theme {
++        remove_link_color(&mut pixmap, &extract_link_rects(&page, spec.mag));
++    }
++
+     if themed_rendering {
+         pixmap.tint(params.white, params.black)?;
+     }
+@@ -533,7 +539,9 @@ pub fn render_page(
+         restore_image_regions(&mut pixmap, &image_regions);
+     }
+ 
++    // The bright pixels of a title are its text on a dark theme, but the page on a light one.
+     if themed_rendering
++        && !light_theme
+         && let Ok(title_rects) = collect_title_rects(&page, spec.mag, page_bounds.0)
+         && !title_rects.is_empty()
+     {
+@@ -690,6 +698,33 @@ fn restore_image_regions(pixmap: &mut Pixmap, regions: &[ImageRegion]) {
+ }
+ 
+ /// Convert a premultiplied-alpha RGBA pixmap to straight alpha in place.
++fn rgb_luma(rgb: i32) -> i32 {
++    ((rgb >> 16 & 0xFF) * 54 + (rgb >> 8 & 0xFF) * 183 + (rgb & 0xFF) * 19) >> 8
++}
++
++/// Make the text of links black before the page is tinted, so that it gets the text color of the theme.
++/// The darkest channel of a pixel says how much of it the colored letter covers.
++fn remove_link_color(pixmap: &mut Pixmap, links: &[LinkRect]) {
++    let (width, height) = (pixmap.width() as usize, pixmap.height() as usize);
++    let (stride, n) = (pixmap.stride() as usize, pixmap.n() as usize);
++    if n < 3 {
++        return;
++    }
++    let samples = pixmap.samples_mut();
++    for link in links {
++        let (x0, x1) = (link.x0 as usize, (link.x1 as usize + 1).min(width));
++        for y in link.y0 as usize..(link.y1 as usize + 1).min(height) {
++            if x0 >= x1 {
++                break;
++            }
++            for px in samples[y * stride + x0 * n..y * stride + x1 * n].chunks_exact_mut(n) {
++                let dark = px[0].min(px[1]).min(px[2]);
++                px[..3].fill(dark);
++            }
++        }
++    }
++}
++
+ fn unpremultiply_pixmap(pixmap: &mut Pixmap) {
+     if pixmap.n() != 4 || !pixmap.alpha() {
+         return;

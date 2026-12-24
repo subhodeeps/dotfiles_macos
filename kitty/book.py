@@ -5,7 +5,9 @@ Used by the hints kitten (see kitty.conf). A name with spaces is found only betw
 import os
 import re
 
-BOOKOKRAT = '/opt/homebrew/bin/bookokrat'
+# The version with bookokrat/light-themes.patch, if it has been built
+PATCHED = os.path.expanduser('~/.local/bin/bookokrat')
+BOOKOKRAT = PATCHED if os.path.exists(PATCHED) else '/opt/homebrew/bin/bookokrat'
 END = r'\.(?:pdf|epub)(?!\w)'
 # Kitty ends a line that it wrapped itself with \r and fills lines with null bytes, so a name may contain both.
 NAME = re.compile(
